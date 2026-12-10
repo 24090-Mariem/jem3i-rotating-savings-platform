@@ -6,8 +6,8 @@
 // =====================================================================
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 
-export const SUPABASE_URL = 'https://VOTRE_PROJECT_REF.supabase.co';
-export const SUPABASE_ANON_KEY = 'VOTRE_CLE_ANON_OU_PUBLISHABLE';
+export const SUPABASE_URL = 'https://nlhhtmwkqaubckloovkh.supabase.co';
+export const SUPABASE_ANON_KEY = 'sb_publishable_QQ7d78y9X8adkofkJ65CqQ_nFElkJ-9';
 
 // Nom affiché partout dans l'application (changer ici pour renommer le produit)
 export const APP_NAME = 'JEM3I';

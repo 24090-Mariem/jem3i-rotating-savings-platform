@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JEM3I — La tontine digitale, transparente et vérifiable</title>
+  <meta name="description" content="Créez et gérez vos tontines en ligne : membres, cotisations, justificatifs de paiement et rotation des bénéficiaires.">
+  <link rel="icon" href="frontend/assets/logo/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="frontend/css/style.css">
+  <link rel="stylesheet" href="frontend/css/pages/landing.css">
+</head>
+<body>
+  <nav class="landing-nav">
+    <a class="brand" href="index.html"><img src="frontend/assets/logo/logo.svg" alt=""><span data-app-name>JEM3I</span></a>
+    <div class="nav-links">
+      <a href="#features">Fonctionnalités</a>
+      <a href="#how">Fonctionnement</a>
+      <a href="frontend/pages/login.html">Connexion</a>
+      <a class="btn btn-primary" href="frontend/pages/register.html">Créer un compte</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <h1>Votre tontine, <span>organisée, transparente</span> et vérifiable.</h1>
+      <p class="lead">Fini les cahiers, les feuilles de calcul et les discussions WhatsApp interminables.
+        Membres, cotisations, justificatifs et bénéficiaires : tout est centralisé et tracé.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-lg" href="frontend/pages/register.html">Commencer gratuitement</a>
+        <a class="btn btn-outline btn-lg" href="#features">En savoir plus</a>
+      </div>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="row-between"><strong>Femmes de demain</strong><span class="pill">Cycle 3 / 10</span></div>
+      <div class="mock-total">50 000 MRU</div>
+      <div class="mock-row"><span>Mariem</span><span class="pill">Confirmé</span></div>
+      <div class="mock-row"><span>Aïcha</span><span class="pill">En vérification</span></div>
+      <div class="mock-row"><span>Fatima</span><span class="pill">À payer</span></div>
+      <div class="mock-row"><span>Bénéficiaire du cycle</span><strong>Fatima </strong></div>
+    </div>
+  </header>
+
+  <section class="section section-alt" id="benefits">
+    <h2>Pourquoi digitaliser votre tontine ?</h2>
+    <p class="section-lead">La valeur centrale d'une tontine, c'est la confiance. Nous la rendons visible.</p>
+    <div class="grid grid-3">
+      <div class="card feature-card"><div class="feature-icon">👁️</div><h3>Transparence</h3><p>Chaque membre voit l'état des cotisations du groupe en temps réel.</p></div>
+      <div class="card feature-card"><div class="feature-icon">⏱️</div><h3>Moins de retards</h3><p>Rappels avant l'échéance et détection automatique des retards.</p></div>
+      <div class="card feature-card"><div class="feature-icon">🤝</div><h3>Moins de conflits</h3><p>Historique inaltérable et gestion des litiges intégrée.</p></div>
+    </div>
+  </section>
+
+  <section class="section" id="how">
+    <h2>Comment ça marche ?</h2>
+    <p class="section-lead">Une tontine rotative : chacun cotise, et à chaque cycle, un membre reçoit la somme collectée.</p>
+    <div class="grid grid-4">
+      <div class="card"><div class="step-number">1</div><h3>Créez le groupe</h3><p class="muted small">Montant, fréquence, nombre de membres. Vous devenez responsable.</p></div>
+      <div class="card"><div class="step-number">2</div><h3>Invitez les membres</h3><p class="muted small">Par code d'invitation ou par email.</p></div>
+      <div class="card"><div class="step-number">3</div><h3>Cotisez et prouvez</h3><p class="muted small">Chaque membre envoie la photo de son justificatif.</p></div>
+      <div class="card"><div class="step-number">4</div><h3>Vérifiez et versez</h3><p class="muted small">Le responsable confirme et le bénéficiaire du cycle est affiché.</p></div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="features">
+    <h2>Fonctionnalités</h2>
+    <p class="section-lead">Deux rôles par groupe : Responsable et Membre. Vous pouvez être responsable d'un groupe et membre d'un autre.</p>
+    <div class="grid grid-3">
+      <div class="card feature-card"><div class="feature-icon">📊</div><h3>Tableau de bord</h3><p>Épargne totale, cotisations en attente, prochain versement.</p></div>
+      <div class="card feature-card"><div class="feature-icon">📄</div><h3>Justificatifs</h3><p>Envoi sécurisé des preuves, validation ou rejet motivé.</p></div>
+      <div class="card feature-card"><div class="feature-icon">🔄</div><h3>Rotation</h3><p>Ordre manuel, tirage au sort documenté ou vote des membres.</p></div>
+      <div class="card feature-card"><div class="feature-icon">🔔</div><h3>Notifications</h3><p>Rappels, confirmations, nouveaux justificatifs à vérifier.</p></div>
+      <div class="card feature-card"><div class="feature-icon">⚖️</div><h3>Litiges</h3><p>Signalement et suivi des désaccords, sans jamais effacer l'historique.</p></div>
+      <div class="card feature-card"><div class="feature-icon">🔒</div><h3>Sécurité</h3><p>Chacun n'accède qu'à ses groupes. Personne ne confirme son propre paiement.</p></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="cta">
+      <h2>Prêt à lancer votre tontine ?</h2>
+      <p>Créez votre groupe en moins de 2 minutes.</p>
+      <a class="btn btn-accent btn-lg" href="frontend/pages/register.html">Créer mon compte</a>
+    </div>
+  </section>
+
+  <div id="footer"></div>
+
+  <script type="module">
+    import { applyBranding, loadComponent } from './frontend/js/utils/helpers.js';
+    applyBranding();
+    loadComponent('#footer', 'frontend/components/footer.html');
+  </script>
+</body>
+</html>
