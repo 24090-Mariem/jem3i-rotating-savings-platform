@@ -1,0 +1,8 @@
+/* ---------- Rotation Schedule ---------- */
+.order-list { list-style: none; margin: 0; padding: 0; counter-reset: pos; }
+.order-list li { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-2) var(--space-3); border: 1px solid var(--border); border-radius: var(--radius-sm); margin-bottom: var(--space-2); background: var(--surface); }
+.order-list li::before { counter-increment: pos; content: counter(pos); width: 28px; height: 28px; border-radius: 50%; background: var(--primary-light); color: var(--primary-dark); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: var(--fs-sm); flex-shrink: 0; }
+.order-list li .name { flex: 1; font-weight: 600; font-size: var(--fs-sm); }
+.cycle-current td { background: var(--primary-soft) !important; }
+.vote-bar { height: 8px; background: var(--neutral-bg); border-radius: 999px; overflow: hidden; margin-top: 4px; }
+.vote-bar span { display: block; height: 100%; background: var(--accent); }

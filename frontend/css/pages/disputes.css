@@ -1,0 +1,10 @@
+/* ---------- Disputes ---------- */
+.disputes-layout { display: grid; grid-template-columns: 1fr 1.4fr; gap: var(--space-4); align-items: start; }
+.dispute-card { border-left: 4px solid var(--border); }
+.dispute-card.status-open { border-left-color: var(--warning); }
+.dispute-card.status-in_review { border-left-color: var(--info); }
+.dispute-card.status-resolved { border-left-color: var(--success); }
+.dispute-card.status-rejected { border-left-color: var(--danger); }
+.dispute-card p { margin: var(--space-2) 0; font-size: var(--fs-sm); }
+.dispute-resolution { background: var(--neutral-bg); border-radius: var(--radius-sm); padding: var(--space-2) var(--space-3); font-size: var(--fs-sm); }
+@media (max-width: 900px) { .disputes-layout { grid-template-columns: 1fr; } }

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Connexion — JEM3I</title>
+  <link rel="icon" href="../assets/logo/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/pages/auth.css">
+</head>
+<body class="auth-page">
+  <main class="card auth-card">
+    <a class="brand" href="../../index.html"><img src="../assets/logo/logo.svg" alt=""><span data-app-name>JEM3I</span></a>
+    <h1>Connexion</h1>
+    <p class="subtitle">Accédez à vos tontines</p>
+
+    <div id="form-alert" class="alert hidden mb-4"></div>
+
+    <form id="login-form" class="form" novalidate>
+      <div class="field">
+        <label for="email">Email</label>
+        <input class="input" type="email" id="email" autocomplete="email" required placeholder="vous@exemple.com">
+        <span class="error-text" data-error-for="email"></span>
+      </div>
+      <div class="field">
+        <label for="password">Mot de passe</label>
+        <div class="input-group">
+          <input class="input" type="password" id="password" autocomplete="current-password" required>
+          <button type="button" class="input-addon" id="toggle-password">Afficher</button>
+        </div>
+        <span class="error-text" data-error-for="password"></span>
+      </div>
+      <div class="form-options">
+        <label class="checkbox"><input type="checkbox" id="remember" checked> Se souvenir de moi</label>
+        <button type="button" class="link-btn" id="forgot-password">Mot de passe oublié ?</button>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block btn-lg" id="login-btn">Se connecter</button>
+    </form>
+
+    <p class="switch">Pas encore de compte ? <a href="register.html">Créer un compte</a></p>
+  </main>
+  <script type="module" src="../js/pages/login.js"></script>
+</body>
+</html>
