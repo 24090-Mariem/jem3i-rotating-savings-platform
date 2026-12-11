@@ -6,6 +6,7 @@ import { getGroup } from '../services/group.service.js';
 import { getGroupContributions } from '../services/contribution.service.js';
 import { getDisputes, createDispute, updateDisputeStatus } from '../services/dispute.service.js';
 import { statusBadge } from '../components/status-badge.js';
+import { icon } from '../utils/icons.js';
 
 const groupId = getParam('id');
 const preselected = getParam('contribution');
@@ -44,7 +45,7 @@ function render() {
   $('#page').innerHTML = `
     <div class="page-header">
       <div>
-        <a href="group-details.html?id=${groupId}" class="small">← ${escapeHtml(group.name)}</a>
+        <a href="group-details.html?id=${groupId}" class="small">${icon('arrow-left')} ${escapeHtml(group.name)}</a>
         <h1>Litiges</h1>
         <p>${isAdmin ? 'Examinez et résolvez les désaccords du groupe.' : 'Signalez un problème au responsable du groupe.'}
           ${open ? ` · <strong>${open}</strong> en cours` : ''}</p>
@@ -93,7 +94,7 @@ function render() {
                 ${d.contribution_id ? `<a class="btn btn-ghost btn-sm" href="contribution-details.html?id=${d.contribution_id}">Voir la contribution</a>` : ''}
               </div>` : ''}
           </article>`).join('')
-        : `<div class="card">${emptyBlock(isAdmin ? 'Aucun litige dans ce groupe.' : 'Vous n\'avez ouvert aucun litige.', '🕊️')}</div>`}
+        : `<div class="card">${emptyBlock(isAdmin ? 'Aucun litige dans ce groupe.' : 'Vous n\'avez ouvert aucun litige.', icon('scale'))}</div>`}
       </div>
     </div>`;
 

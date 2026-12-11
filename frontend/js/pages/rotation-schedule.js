@@ -9,6 +9,7 @@ import {
   castVote, applyVoteResult, getVotes,
 } from '../services/rotation.service.js';
 import { statusBadge } from '../components/status-badge.js';
+import { icon } from '../utils/icons.js';
 
 const groupId = getParam('id');
 let state = {};
@@ -58,10 +59,10 @@ function render() {
   $('#page').innerHTML = `
     <div class="page-header">
       <div>
-        <a href="group-details.html?id=${groupId}" class="small">← ${escapeHtml(group.name)}</a>
+        <a href="group-details.html?id=${groupId}" class="small">${icon('arrow-left')} ${escapeHtml(group.name)}</a>
         <h1>Calendrier de rotation</h1>
         <p>Méthode : <strong>${label(ROTATION_LABELS, group.rotation_method)}</strong> ·
-          ${locked ? '🔒 Rotation confirmée et verrouillée' : planned ? '📝 Rotation planifiée, en attente de confirmation' : 'Aucune rotation définie'}</p>
+          ${locked ? `${icon('lock')} Rotation confirmée et verrouillée` : planned ? `${icon('clock')} Rotation planifiée, en attente de confirmation` : 'Aucune rotation définie'}</p>
       </div>
     </div>
 
@@ -104,14 +105,14 @@ function renderOrderEditor() {
         ${order.map((id, i) => `
           <li data-id="${id}">
             <span class="name">${escapeHtml(memberName(id))}</span>
-            <button class="btn btn-outline btn-sm" data-up="${i}" ${i === 0 ? 'disabled' : ''} aria-label="Monter">↑</button>
-            <button class="btn btn-outline btn-sm" data-down="${i}" ${i === order.length - 1 ? 'disabled' : ''} aria-label="Descendre">↓</button>
+            <button class="btn btn-outline btn-sm" data-up="${i}" ${i === 0 ? 'disabled' : ''} aria-label="Monter">${icon('arrow-up')}</button>
+            <button class="btn btn-outline btn-sm" data-down="${i}" ${i === order.length - 1 ? 'disabled' : ''} aria-label="Descendre">${icon('arrow-down')}</button>
           </li>`).join('')}
       </ol>
       <div class="row mt-4">
-        <button class="btn btn-primary" id="save-order">💾 Enregistrer l'ordre</button>
-        <button class="btn btn-outline" id="random-draw">🎲 Tirage au sort</button>
-        <button class="btn btn-success" id="confirm-rotation" ${planned ? '' : 'disabled'}>🔒 Confirmer la rotation</button>
+        <button class="btn btn-primary" id="save-order">${icon('save')} Enregistrer l'ordre</button>
+        <button class="btn btn-outline" id="random-draw">${icon('shuffle')} Tirage au sort</button>
+        <button class="btn btn-success" id="confirm-rotation" ${planned ? '' : 'disabled'}>${icon('lock')} Confirmer la rotation</button>
       </div>
     </div>`;
 }
@@ -127,7 +128,7 @@ function renderVote() {
 
   return `
     <div class="card mb-4">
-      <h3>🗳️ Vote — bénéficiaire du cycle ${voteCycle.cycle_number}</h3>
+      <h3>${icon('vote')} Vote — bénéficiaire du cycle ${voteCycle.cycle_number}</h3>
       <p class="muted small">${votes.length} vote(s) sur ${active.length} membres. Chaque membre a une voix (modifiable jusqu'à la confirmation).</p>
       <div class="grid grid-2">
         <div>

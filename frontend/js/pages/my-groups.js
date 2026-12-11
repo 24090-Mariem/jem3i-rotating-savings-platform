@@ -4,6 +4,7 @@ import { getMyGroups } from '../services/group.service.js';
 import { joinByCode } from '../services/invitation.service.js';
 import { respondMembership } from '../services/member.service.js';
 import { groupCard } from '../components/group-card.js';
+import { icon } from '../utils/icons.js';
 
 const FILTERS = {
   all: { label: 'Tous', test: () => true },
@@ -88,11 +89,11 @@ function renderList() {
   const filtered = groups.filter(FILTERS[currentFilter].test);
 
   if (!groups.length) {
-    list.innerHTML = `<div class="card">${emptyBlock('Aucun groupe pour le moment. Créez votre tontine ou rejoignez-en une avec un code d\'invitation.', '👥')}</div>`;
+    list.innerHTML = `<div class="card">${emptyBlock('Aucun groupe pour le moment. Créez votre tontine ou rejoignez-en une avec un code d\'invitation.', icon('users'))}</div>`;
     return;
   }
   if (!filtered.length) {
-    list.innerHTML = `<div class="card">${emptyBlock('Aucun groupe ne correspond à ce filtre.', '🔎')}</div>`;
+    list.innerHTML = `<div class="card">${emptyBlock('Aucun groupe ne correspond à ce filtre.', icon('search'))}</div>`;
     return;
   }
   list.innerHTML = `<div class="grid grid-auto">${filtered.map(groupCard).join('')}</div>`;

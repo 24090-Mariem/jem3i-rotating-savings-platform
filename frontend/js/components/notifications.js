@@ -1,10 +1,11 @@
 import { $, escapeHtml } from '../utils/helpers.js';
 import { relativeTime } from '../utils/formatters.js';
 import { getNotifications, getUnreadCount, markRead, markAllRead } from '../services/notification.service.js';
+import { icon } from '../utils/icons.js';
 
 const ICONS = {
-  PAYMENT_REMINDER: '⏰', PAYMENT_SUBMITTED: '📄', PAYMENT_CONFIRMED: '✅', PAYMENT_REJECTED: '❌',
-  PAYOUT_UPCOMING: '🎉', DISPUTE_CREATED: '⚠️', DISPUTE_UPDATED: '💬', GROUP_AT_RISK: '🚨', MEMBERSHIP: '👥',
+  PAYMENT_REMINDER: icon('clock'), PAYMENT_SUBMITTED: icon('file-text'), PAYMENT_CONFIRMED: icon('circle-check'), PAYMENT_REJECTED: icon('circle-x'),
+  PAYOUT_UPCOMING: icon('banknote'), DISPUTE_CREATED: icon('triangle-alert'), DISPUTE_UPDATED: icon('message'), GROUP_AT_RISK: icon('shield-alert'), MEMBERSHIP: icon('users'),
 };
 
 export async function initNotifications(userId) {
@@ -50,7 +51,7 @@ async function renderPanel(panel, userId) {
     </header>
     ${items.length === 0 ? '<div class="empty">Aucune notification</div>' : items.map((n) => `
       <a class="notif-item ${n.read_at ? '' : 'unread'}" data-id="${n.id}" data-link="${escapeHtml(n.link || '')}">
-        <div class="notif-title">${ICONS[n.type] || '🔔'} ${escapeHtml(n.title)}</div>
+        <div class="notif-title">${ICONS[n.type] || icon('bell')} ${escapeHtml(n.title)}</div>
         <div class="notif-body">${escapeHtml(n.body)}</div>
         <div class="notif-body">${relativeTime(n.created_at)}</div>
       </a>`).join('')}`;

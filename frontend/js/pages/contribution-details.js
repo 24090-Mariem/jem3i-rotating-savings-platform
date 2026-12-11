@@ -10,6 +10,7 @@ import {
   getProofs, getProofUrl, uploadAndSubmitProof, validateProofFile, confirmContribution, rejectContribution,
 } from '../services/payment.service.js';
 import { statusBadge } from '../components/status-badge.js';
+import { icon } from '../utils/icons.js';
 
 const contributionId = getParam('id');
 let state = {};
@@ -56,7 +57,7 @@ function render() {
   $('#page').innerHTML = `
     <div class="page-header">
       <div>
-        <a href="contributions.html?id=${c.group_id}" class="small">← Contributions de « ${escapeHtml(c.group_name)} »</a>
+        <a href="contributions.html?id=${c.group_id}" class="small">${icon('arrow-left')} Contributions de « ${escapeHtml(c.group_name)} »</a>
         <h1>Contribution — cycle ${c.cycle_number}</h1>
         <p>${escapeHtml(c.member_name)}${isOwner ? ' (vous)' : ''}</p>
       </div>
@@ -64,10 +65,10 @@ function render() {
     </div>
 
     ${c.status === 'rejected' || (c.rejection_reason && c.status !== 'confirmed') ? `
-      <div class="alert alert-danger mb-4">❌ Justificatif rejeté : ${escapeHtml(c.rejection_reason || '')}
+      <div class="alert alert-danger mb-4">${icon('circle-x')} Justificatif rejeté : ${escapeHtml(c.rejection_reason || '')}
         ${isOwner ? '<br>Vous pouvez soumettre un nouveau justificatif ci-dessous.' : ''}</div>` : ''}
     ${c.status === 'confirmed' ? `
-      <div class="alert alert-success mb-4">✅ Paiement confirmé le ${formatDateTime(c.confirmed_at)}. Cette contribution est verrouillée.</div>` : ''}
+      <div class="alert alert-success mb-4">${icon('circle-check')} Paiement confirmé le ${formatDateTime(c.confirmed_at)}. Cette contribution est verrouillée.</div>` : ''}
 
     <div class="grid grid-2">
       <div class="stack">
@@ -89,8 +90,8 @@ function render() {
             <p class="muted small">Vérifiez que le montant et la référence correspondent avant de confirmer.
               Une confirmation est définitive et journalisée.</p>
             <div class="row">
-              <button class="btn btn-success" id="confirm-btn">✓ Confirmer la réception</button>
-              <button class="btn btn-danger" id="reject-btn">✕ Rejeter le justificatif</button>
+              <button class="btn btn-success" id="confirm-btn">${icon('check')} Confirmer la réception</button>
+              <button class="btn btn-danger" id="reject-btn">${icon('x')} Rejeter le justificatif</button>
             </div>
           </div>` : ''}
 
@@ -99,7 +100,7 @@ function render() {
             <h3>${c.status === 'submitted' ? 'Remplacer le justificatif (avant examen)' : 'Soumettre un justificatif'}</h3>
             <form class="form" id="proof-form">
               <label class="drop-zone" id="drop-zone" for="proof-file">
-                <span id="file-label">📎 Cliquez ou glissez la photo du reçu (JPG, PNG, PDF — 5 Mo max)</span>
+                ${icon('paperclip')}<span id="file-label">Cliquez ou glissez la photo du reçu (JPG, PNG, PDF — 5 Mo max)</span>
                 <input type="file" id="proof-file" accept="image/png,image/jpeg,image/webp,application/pdf" hidden>
               </label>
               <div class="field">
@@ -120,7 +121,7 @@ function render() {
       <div class="stack">
         <div class="card">
           <h3>Justificatif</h3>
-          ${latest ? proofPreview(latest) : emptyBlock(isOwner || isAdmin ? 'Aucun justificatif soumis.' : 'Les justificatifs ne sont visibles que par le membre et le responsable.', '🧾')}
+          ${latest ? proofPreview(latest) : emptyBlock(isOwner || isAdmin ? 'Aucun justificatif soumis.' : 'Les justificatifs ne sont visibles que par le membre et le responsable.', icon('receipt'))}
         </div>
 
         ${proofs.length > 1 ? `
@@ -151,7 +152,7 @@ function proofPreview(p) {
   const media = !p.url
     ? '<div class="proof-placeholder">Aperçu indisponible (fichier de démonstration ou supprimé).</div>'
     : isPdf
-      ? `<div class="proof-placeholder">📄 Document PDF<br><a class="btn btn-outline btn-sm mt-4" href="${p.url}" target="_blank" rel="noopener">Ouvrir le PDF</a></div>`
+      ? `<div class="proof-placeholder">${icon('file-text')} Document PDF<br><a class="btn btn-outline btn-sm mt-4" href="${p.url}" target="_blank" rel="noopener">Ouvrir le PDF</a></div>`
       : `<a href="${p.url}" target="_blank" rel="noopener"><img src="${p.url}" alt="Justificatif de paiement"></a>`;
   return `
     <div class="proof-preview">
@@ -160,7 +161,7 @@ function proofPreview(p) {
         <span>Envoyé par ${escapeHtml(p.uploader?.full_name || '—')} · ${formatDateTime(p.created_at)}</span>
         ${statusBadge(p.status)}
       </div>
-      ${p.note ? `<div class="proof-meta"><span>📝 ${escapeHtml(p.note)}</span></div>` : ''}
+      ${p.note ? `<div class="proof-meta"><span>${icon('pencil')} ${escapeHtml(p.note)}</span></div>` : ''}
       ${p.reviewer ? `<div class="proof-meta"><span class="muted">Examiné par ${escapeHtml(p.reviewer.full_name)} · ${formatDateTime(p.reviewed_at)}${p.review_note ? ` — ${escapeHtml(p.review_note)}` : ''}</span></div>` : ''}
     </div>`;
 }
@@ -173,7 +174,7 @@ function bindEvents() {
   if (form) {
     const input = $('#proof-file');
     const zone = $('#drop-zone');
-    const showFile = () => { $('#file-label').textContent = input.files[0] ? `📎 ${input.files[0].name}` : $('#file-label').textContent; };
+    const showFile = () => { $('#file-label').textContent = input.files[0] ? input.files[0].name : $('#file-label').textContent; };
     input.addEventListener('change', showFile);
     zone.addEventListener('dragover', (e) => { e.preventDefault(); zone.classList.add('dragover'); });
     zone.addEventListener('dragleave', () => zone.classList.remove('dragover'));

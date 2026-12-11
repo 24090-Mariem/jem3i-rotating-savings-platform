@@ -1,4 +1,5 @@
 import { STATUS_LABELS, ROLE_LABELS, label } from '../utils/formatters.js';
+import { icon } from '../utils/icons.js';
 
 const VARIANTS = {
   confirmed: 'success', approved: 'success', active: 'success', resolved: 'success', paid: 'success', REGULAR: 'success',
@@ -14,12 +15,12 @@ export function statusBadge(status) {
 }
 
 export function roleBadge(role) {
-  return `<span class="badge ${role === 'admin' ? 'badge-primary' : ''}">${role === 'admin' ? '⭐ ' : ''}${label(ROLE_LABELS, role)}</span>`;
+  return `<span class="badge ${role === 'admin' ? 'badge-primary' : ''}">${role === 'admin' ? icon('star') : ''}${label(ROLE_LABELS, role)}</span>`;
 }
 
 export function healthBadge(health) {
   if (!health) return '';
   return health === 'AT_RISK'
-    ? '<span class="badge badge-danger">⚠ À risque</span>'
-    : '<span class="badge badge-success">✓ Régulier</span>';
+    ? `<span class="badge badge-danger">${icon('triangle-alert')} À risque</span>`
+    : `<span class="badge badge-success">${icon('check')} Régulier</span>`;
 }

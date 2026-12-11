@@ -1,5 +1,6 @@
 import { supabase, isConfigured } from '../config/supabase.js';
 import { getMyMembership } from '../services/member.service.js';
+import { icon } from './icons.js';
 
 function showConfigError() {
   document.body.innerHTML = `
@@ -58,7 +59,7 @@ export async function requireGroupAccess(groupId, userId) {
 export function accessDeniedHtml(reason) {
   return `
     <div class="card empty">
-      <span class="empty-icon">🔒</span>
+      <span class="empty-icon">${icon('lock')}</span>
       <h2>Accès refusé</h2>
       <p>${reason}</p>
       <a class="btn btn-primary" href="my-groups.html">Retour à mes groupes</a>

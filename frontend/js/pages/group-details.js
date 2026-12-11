@@ -15,6 +15,7 @@ import { getGroupContributions } from '../services/contribution.service.js';
 import { getSchedule } from '../services/rotation.service.js';
 import { statusBadge, roleBadge, healthBadge } from '../components/status-badge.js';
 import { memberRow } from '../components/member-card.js';
+import { icon } from '../utils/icons.js';
 
 const groupId = getParam('id');
 let state = {};
@@ -71,20 +72,20 @@ function render() {
           <h1>${escapeHtml(group.name)}</h1>
           <div class="meta">
             ${statusBadge(group.status)} ${healthBadge(health)} ${roleBadge(state.membership.role)}
-            <span>👤 Responsable : <strong>${escapeHtml(admin?.profile?.full_name || '—')}</strong></span>
-            <span>👥 ${active.length} / ${group.max_members} membres</span>
+            <span>${icon('user')} Responsable : <strong>${escapeHtml(admin?.profile?.full_name || '—')}</strong></span>
+            <span>${icon('users')} ${active.length} / ${group.max_members} membres</span>
           </div>
         </div>
         <div class="actions row">
           ${isAdmin ? `
-            <button class="btn btn-outline" id="edit-group">✏️ Modifier</button>
+            <button class="btn btn-outline" id="edit-group">${icon('pencil')} Modifier</button>
             <button class="btn btn-outline" id="invite-member">＋ Inviter</button>
             <a class="btn btn-primary" href="contributions.html?id=${groupId}&filter=submitted">
               Vérifier les paiements${toReview ? ` (${toReview})` : ''}</a>
             <a class="btn btn-outline" href="rotation-schedule.html?id=${groupId}">Gérer la rotation</a>
           ` : `
             ${myCurrent && myCurrent.status !== 'confirmed'
-              ? `<a class="btn btn-primary" href="contribution-details.html?id=${myCurrent.id}">💳 Soumettre un paiement</a>` : ''}
+              ? `<a class="btn btn-primary" href="contribution-details.html?id=${myCurrent.id}">${icon('credit-card')} Soumettre un paiement</a>` : ''}
             <a class="btn btn-outline" href="contributions.html?id=${groupId}&mine=1">Mes contributions</a>
             <a class="btn btn-outline" href="rotation-schedule.html?id=${groupId}">Voir la rotation</a>
             <a class="btn btn-outline" href="disputes.html?id=${groupId}">Ouvrir un litige</a>
@@ -160,7 +161,7 @@ function renderOverview(cycleContribs) {
               <button class="btn btn-outline btn-sm" id="copy-code" data-code="${escapeHtml(invite.invite_code)}">Copier</button></div>
             <p class="muted small">Utilisé ${invite.uses_count} fois${invite.expires_at ? ` · expire le ${formatDate(invite.expires_at)}` : ''}</p>`
             : '<p class="muted small">Aucun code actif.</p>'}
-          <button class="btn btn-ghost btn-sm" id="new-code">↻ Générer un nouveau code</button>
+          <button class="btn btn-ghost btn-sm" id="new-code">${icon('refresh')} Générer un nouveau code</button>
         </div>` : `
         <div class="card">
           <h3>Cycle en cours — statut des membres</h3>
