@@ -7,6 +7,7 @@ import { getNotifications } from '../services/notification.service.js';
 import { respondMembership } from '../services/member.service.js';
 import { groupCard } from '../components/group-card.js';
 import { statusBadge } from '../components/status-badge.js';
+import { icon } from '../utils/icons.js';
 
 const ctx = await initAppShell({ active: 'dashboard' });
 if (ctx) await render();
@@ -72,8 +73,8 @@ async function render() {
 
     ${stats.to_review > 0 ? `
       <div class="alert alert-info mb-4">
-        📄 <strong>${stats.to_review}</strong> justificatif(s) attendent votre vérification.
-        <a href="${firstAdminReviewLink(activeGroups)}">Vérifier maintenant →</a>
+        ${icon('file-text')} <strong>${stats.to_review}</strong> justificatif(s) attendent votre vérification.
+        <a href="${firstAdminReviewLink(activeGroups)}">Vérifier maintenant ${icon('arrow-right')}</a>
       </div>` : ''}
 
     <section class="grid grid-4">
@@ -111,7 +112,7 @@ async function render() {
           <div class="card-header"><h2>Mes groupes actifs</h2><a href="my-groups.html" class="small">Tout voir</a></div>
           ${activeGroups.length
             ? `<div class="grid grid-2">${activeGroups.slice(0, 4).map(groupCard).join('')}</div>`
-            : `${emptyBlock('Vous ne participez encore à aucune tontine.', '👥')}
+            : `${emptyBlock('Vous ne participez encore à aucune tontine.', icon('users'))}
                <div class="row" style="justify-content:center">
                  <a class="btn btn-primary" href="create-group.html">Créer un groupe</a>
                  <a class="btn btn-outline" href="my-groups.html">Rejoindre avec un code</a>
@@ -138,7 +139,7 @@ async function render() {
                   </div>
                 </div>`;
               }).join('')}
-            </div>` : emptyBlock('Aucun paiement en attente. Bravo !', '✅')}
+            </div>` : emptyBlock('Aucun paiement en attente. Bravo !', icon('circle-check'))}
         </section>
       </div>
 
@@ -160,7 +161,7 @@ async function render() {
                   </div>
                   ${statusBadge(c.status)}
                 </a>`).join('')}
-            </div>` : emptyBlock('Aucune transaction pour le moment.', '🧾')}
+            </div>` : emptyBlock('Aucune transaction pour le moment.', icon('receipt'))}
         </section>
       </div>
     </div>`;
@@ -187,18 +188,18 @@ function firstAdminReviewLink(groups) {
 function renderAlerts(atRisk, notifications, stats) {
   const items = [];
   atRisk.forEach((g) => items.push({
-    icon: '🚨', text: `« ${escapeHtml(g.name)} » est à risque (cotisation en retard ou litige ouvert).`,
+    icon: icon('shield-alert', 'icon-alert'), text: `« ${escapeHtml(g.name)} » est à risque (cotisation en retard ou litige ouvert).`,
     link: `group-details.html?id=${g.group_id}`,
   }));
   if (stats.late_contributions > 0) {
-    items.push({ icon: '⏰', text: `Vous avez ${stats.late_contributions} contribution(s) en retard.`, link: 'contributions.html' });
+    items.push({ icon: icon('clock', 'icon-alert'), text: `Vous avez ${stats.late_contributions} contribution(s) en retard.`, link: 'contributions.html' });
   }
   notifications.filter((n) => !n.read_at).forEach((n) => items.push({
-    icon: '🔔', text: `<strong>${escapeHtml(n.title)}</strong><br><span class="muted">${escapeHtml(n.body)} · ${relativeTime(n.created_at)}</span>`,
+    icon: icon('bell'), text: `<strong>${escapeHtml(n.title)}</strong><br><span class="muted">${escapeHtml(n.body)} · ${relativeTime(n.created_at)}</span>`,
     link: n.link,
   }));
 
-  if (!items.length) return emptyBlock('Aucune alerte.', '🌿');
+  if (!items.length) return emptyBlock('Aucune alerte.', icon('circle-check'));
   return items.slice(0, 6).map((a) => `
     <div class="alert-item">
       <span class="alert-icon">${a.icon}</span>

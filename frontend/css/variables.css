@@ -50,4 +50,12 @@
 
   --sidebar-width: 240px;
   --topbar-height: 64px;
+
+  /* Charte JEM3I (icônes) */
+  --brand-ink: #042B29;
+  --brand-ink-2: #021E1D;
+  --brand-turquoise: #5EB7BF;
+  --brand-sky: #CDEFF6;
+  --brand-orange: #D74728;
+  --brand-orange-light: #FBE5DF;
 }

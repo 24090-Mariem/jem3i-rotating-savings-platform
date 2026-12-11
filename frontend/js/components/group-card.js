@@ -1,6 +1,7 @@
 import { escapeHtml } from '../utils/helpers.js';
 import { formatMoney, formatDate, FREQUENCY_LABELS, label } from '../utils/formatters.js';
 import { statusBadge, roleBadge, healthBadge } from './status-badge.js';
+import { icon } from '../utils/icons.js';
 
 // g = ligne renvoyée par rpc get_my_groups
 export function groupCard(g) {
@@ -12,7 +13,7 @@ export function groupCard(g) {
        </div>`
     : g.member_status === 'pending'
       ? '<span class="muted small">En attente de validation du responsable</span>'
-      : `<a class="btn btn-outline btn-sm" href="group-details.html?id=${g.group_id}">Voir les détails →</a>`;
+      : `<a class="btn btn-outline btn-sm" href="group-details.html?id=${g.group_id}">Voir les détails ${icon('arrow-right')}</a>`;
 
   return `
     <article class="card group-card">

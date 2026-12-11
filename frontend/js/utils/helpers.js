@@ -1,4 +1,5 @@
 import { APP_NAME } from '../config/supabase.js';
+import { icon as svgIcon } from './icons.js';
 
 export const $ = (selector, root = document) => root.querySelector(selector);
 export const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
@@ -87,7 +88,7 @@ export function loadingBlock(text = 'Chargement…') {
   return `<div class="loading"><span class="spinner"></span> ${escapeHtml(text)}</div>`;
 }
 
-export function emptyBlock(text, icon = '📭') {
+export function emptyBlock(text, icon = svgIcon('inbox')) {
   return `<div class="empty"><span class="empty-icon">${icon}</span>${escapeHtml(text)}</div>`;
 }
 

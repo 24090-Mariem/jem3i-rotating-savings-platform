@@ -51,7 +51,8 @@ body.app {
 .sidebar a:hover,
 .sidebar button.nav-link:hover { background: rgba(255, 255, 255, 0.08); color: #fff; }
 .sidebar a.active { background: rgba(255, 255, 255, 0.16); color: #fff; }
-.sidebar .nav-icon { width: 20px; text-align: center; }
+.sidebar .nav-icon { width: 20px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.sidebar .nav-icon .icon { width: 18px; height: 18px; }
 .sidebar .sidebar-footer { border-top: 1px solid rgba(255, 255, 255, 0.15); padding-top: var(--space-3); }
 
 .main {

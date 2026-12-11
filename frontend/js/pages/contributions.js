@@ -5,6 +5,7 @@ import { requireGroupAccess, accessDeniedHtml } from '../utils/guards.js';
 import { getGroup } from '../services/group.service.js';
 import { getGroupContributions, getMyContributions, runAutomations } from '../services/contribution.service.js';
 import { statusBadge } from '../components/status-badge.js';
+import { icon } from '../utils/icons.js';
 
 const FILTERS = {
   all: { label: 'Toutes', test: () => true },
@@ -60,7 +61,7 @@ function renderGroup() {
   $('#page').innerHTML = `
     <div class="page-header">
       <div>
-        <a href="group-details.html?id=${groupId}" class="small">← ${escapeHtml(group.name)}</a>
+        <a href="group-details.html?id=${groupId}" class="small">${icon('arrow-left')} ${escapeHtml(group.name)}</a>
         <h1>Contributions</h1>
         <p>${isAdmin ? 'Suivez et vérifiez les paiements de votre groupe.' : 'Statut des paiements du groupe (transparence).'}</p>
       </div>
@@ -103,7 +104,7 @@ function renderGroup() {
               </tr>`).join('')}
           </tbody>
         </table>
-      </div>` : `<div class="card">${emptyBlock('Aucune contribution pour ce filtre.', '🔎')}</div>`}`;
+      </div>` : `<div class="card">${emptyBlock('Aucune contribution pour ce filtre.', icon('search'))}</div>`}`;
 
   $('#filters').addEventListener('click', (e) => {
     const chip = e.target.closest('[data-filter]');
@@ -182,7 +183,7 @@ function renderMine() {
               </tr>`).join('')}
           </tbody>
         </table>
-      </div>` : `<div class="card">${emptyBlock(rows.length ? 'Aucune contribution pour ce filtre.' : 'Aucune contribution : rejoignez ou créez un groupe.', '💰')}</div>`}`;
+      </div>` : `<div class="card">${emptyBlock(rows.length ? 'Aucune contribution pour ce filtre.' : 'Aucune contribution : rejoignez ou créez un groupe.', icon('wallet'))}</div>`}`;
 
   $$('#filters .chip').forEach((chip) => chip.addEventListener('click', () => {
     state.filter = chip.dataset.filter;

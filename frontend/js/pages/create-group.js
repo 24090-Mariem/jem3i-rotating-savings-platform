@@ -3,6 +3,7 @@ import { $, setLoading, errorMessage, toast, flash } from '../utils/helpers.js';
 import { isPositiveNumber, setFieldError, clearErrors } from '../utils/validators.js';
 import { formatMoney } from '../utils/formatters.js';
 import { createGroup } from '../services/group.service.js';
+import { icon } from '../utils/icons.js';
 
 const ctx = await initAppShell({ active: 'groups' });
 if (ctx) render();
@@ -118,7 +119,7 @@ function render() {
     const members = Number($('#maxMembers').value) || 0;
     const currency = $('#currency').value;
     const freq = $('#frequency').value === 'weekly' ? 'semaines' : 'mois';
-    $('#summary').innerHTML = `💡 ${members} membres × ${formatMoney(amount, currency)} =
+    $('#summary').innerHTML = `${icon('info')} ${members} membres × ${formatMoney(amount, currency)} =
       <strong>${formatMoney(amount * members, currency)}</strong> versés au bénéficiaire à chaque cycle,
       sur ${members} ${freq}.`;
     $('#due-day-field').classList.toggle('hidden', $('#frequency').value === 'weekly');

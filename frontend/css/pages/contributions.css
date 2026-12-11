@@ -13,4 +13,5 @@
 .timeline li::after { content: ""; position: absolute; left: 10px; top: 18px; bottom: 0; width: 2px; background: var(--border); }
 .timeline li:last-child::after { display: none; }
 .drop-zone { border: 2px dashed var(--border); border-radius: var(--radius); padding: var(--space-5); text-align: center; color: var(--text-muted); cursor: pointer; }
+.drop-zone > .icon { display: block; width: 24px; height: 24px; margin: 0 auto var(--space-2); color: var(--brand-ink); }
 .drop-zone:hover, .drop-zone.dragover { border-color: var(--primary); background: var(--primary-soft); }

@@ -156,7 +156,12 @@ table.table { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); }
 }
 
 .empty { text-align: center; color: var(--text-muted); padding: var(--space-6) var(--space-4); font-size: var(--fs-sm); }
-.empty .empty-icon { font-size: 2rem; display: block; margin-bottom: var(--space-2); }
+.empty .empty-icon {
+  display: flex; align-items: center; justify-content: center;
+  width: 48px; height: 48px; margin: 0 auto var(--space-3); border-radius: 50%;
+  background: var(--brand-sky); color: var(--brand-ink);
+}
+.empty .empty-icon .icon { width: 22px; height: 22px; }
 
 .alert { padding: var(--space-3) var(--space-4); border-radius: var(--radius-sm); font-size: var(--fs-sm); border: 1px solid transparent; }
 .alert-info { background: var(--info-bg); color: var(--info); }
@@ -236,3 +241,29 @@ table.table { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); }
 .small { font-size: var(--fs-sm); }
 .text-right { text-align: right; }
 .hidden { display: none !important; }
+
+/* ---------- Icônes SVG (frontend/js/utils/icons.js) ---------- */
+.icon { width: 1em; height: 1em; flex-shrink: 0; vertical-align: -0.15em; }
+.btn .icon { width: 16px; height: 16px; vertical-align: 0; }
+.btn-sm .icon { width: 14px; height: 14px; }
+.badge .icon { width: 12px; height: 12px; vertical-align: 0; }
+.icon-btn { color: var(--brand-ink); }
+.icon-btn > .icon { width: 20px; height: 20px; vertical-align: middle; }
+.alert > .icon { width: 16px; height: 16px; margin-right: 6px; vertical-align: -0.2em; }
+.notif-item .notif-title .icon { width: 16px; height: 16px; margin-right: 6px; vertical-align: -0.2em; color: var(--brand-ink); }
+.proof-placeholder .icon { display: block; width: 28px; height: 28px; margin: 0 auto var(--space-2); color: var(--brand-ink); }
+
+/* Icônes en masque CSS pour les composants HTML statiques (sans balise <svg>,
+   que Live Server modifie et tronque). Même tracé que frontend/js/utils/icons.js. */
+.icon-mask {
+  display: inline-block; background-color: currentColor;
+  -webkit-mask: var(--icon) center / contain no-repeat;
+          mask: var(--icon) center / contain no-repeat;
+}
+.icon-mask[data-icon="menu"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6h16'/%3E%3Cpath d='M4 12h16'/%3E%3Cpath d='M4 18h16'/%3E%3C/svg%3E"); }
+.icon-mask[data-icon="bell"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9'/%3E%3Cpath d='M10.3 21a1.94 1.94 0 0 0 3.4 0'/%3E%3C/svg%3E"); }
+.icon-mask[data-icon="dashboard"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='7' height='9' rx='1'/%3E%3Crect x='14' y='3' width='7' height='5' rx='1'/%3E%3Crect x='14' y='12' width='7' height='9' rx='1'/%3E%3Crect x='3' y='16' width='7' height='5' rx='1'/%3E%3C/svg%3E"); }
+.icon-mask[data-icon="users"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2'/%3E%3Ccircle cx='9' cy='7' r='4'/%3E%3Cpath d='M22 21v-2a4 4 0 0 0-3-3.87'/%3E%3Cpath d='M16 3.13a4 4 0 0 1 0 7.75'/%3E%3C/svg%3E"); }
+.icon-mask[data-icon="wallet"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1'/%3E%3Cpath d='M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4'/%3E%3C/svg%3E"); }
+.icon-mask[data-icon="user"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8'/%3E%3C/svg%3E"); }
+.icon-mask[data-icon="log-out"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4'/%3E%3Cpath d='m16 17 5-5-5-5'/%3E%3Cpath d='M21 12H9'/%3E%3C/svg%3E"); }
