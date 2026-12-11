@@ -1,7 +1,7 @@
 import { $, applyBranding, getParam, setLoading, errorMessage, toast, showFlash } from '../utils/helpers.js';
 import { isEmail, setFieldError, clearErrors } from '../utils/validators.js';
 import { redirectIfAuthenticated } from '../utils/guards.js';
-import { signIn, sendPasswordReset } from '../services/auth.service.js';
+import { signIn } from '../services/auth.service.js';
 import { isConfigured } from '../config/supabase.js';
 
 applyBranding();
@@ -34,18 +34,10 @@ $('#toggle-password').addEventListener('click', (e) => {
   e.currentTarget.textContent = show ? 'Masquer' : 'Afficher';
 });
 
-$('#forgot-password').addEventListener('click', async () => {
+// Transmet l'email déjà saisi à la page "Mot de passe oublié"
+$('#forgot-password').addEventListener('click', (e) => {
   const email = $('#email').value.trim();
-  if (!isEmail(email)) {
-    setFieldError($('#email'), 'Saisissez votre email pour recevoir le lien de réinitialisation.');
-    return;
-  }
-  try {
-    await sendPasswordReset(email);
-    showAlert('Si un compte existe, un email de réinitialisation a été envoyé.', 'success');
-  } catch (err) {
-    showAlert(errorMessage(err));
-  }
+  if (email) e.currentTarget.href = `forgot-password.html?email=${encodeURIComponent(email)}`;
 });
 
 form.addEventListener('submit', async (e) => {
