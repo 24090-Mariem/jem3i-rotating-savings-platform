@@ -34,7 +34,9 @@ export function errorMessage(error) {
     [/Password should be at least/i, 'Le mot de passe est trop court.'],
     [/Failed to fetch|NetworkError|Load failed/i, 'Erreur réseau : vérifiez votre connexion et la configuration Supabase.'],
     [/row-level security|permission denied/i, 'Accès refusé.'],
-    [/rate limit/i, 'Trop de tentatives. Réessayez dans quelques minutes.'],
+    [/Email address not authorized/i, 'Envoi d\'email refusé par Supabase : configurez un serveur SMTP personnalisé (Authentication > Emails > SMTP Settings).'],
+    [/Error sending .*email/i, 'Supabase n\'a pas pu envoyer l\'email : vérifiez la configuration SMTP.'],
+    [/rate limit/i,'Trop de tentatives. Réessayez dans quelques minutes.'],
     [/JWT expired/i, 'Votre session a expiré. Reconnectez-vous.'],
   ];
   for (const [regex, text] of map) {
