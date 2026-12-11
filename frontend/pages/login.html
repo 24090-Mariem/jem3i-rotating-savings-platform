@@ -7,6 +7,13 @@
   <link rel="icon" href="../assets/logo/logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/pages/auth.css">
+  <script>
+    // Anciens liens de réinitialisation (redirigés vers login.html) : on les envoie vers la bonne page
+    // avant que le client Supabase n'ouvre la session et ne redirige vers le tableau de bord.
+    if (/(^|[#&])type=recovery(&|$)/.test(location.hash)) {
+      location.replace('reset-password.html' + location.hash);
+    }
+  </script>
 </head>
 <body class="auth-page">
   <main class="card auth-card">

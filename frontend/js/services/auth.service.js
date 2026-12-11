@@ -30,8 +30,13 @@ export async function getSession() {
 
 export function sendPasswordReset(email) {
   return unwrap(supabase.auth.resetPasswordForEmail(email.trim(), {
-    redirectTo: new URL('login.html', window.location.href).href,
+    redirectTo: new URL('reset-password.html', window.location.href).href,
   }));
+}
+
+// PUT /auth/v1/user : nécessite la session ouverte par le lien de récupération
+export function updatePassword(password) {
+  return unwrap(supabase.auth.updateUser({ password }));
 }
 
 export function onAuthChange(callback) {
