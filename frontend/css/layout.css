@@ -8,8 +8,8 @@ body.app {
   position: fixed;
   inset: 0 auto 0 0;
   width: var(--sidebar-width);
-  background: var(--primary-dark);
-  color: #e6fffb;
+  background: var(--sidebar-bg);
+  color: var(--sidebar-text);
   display: flex;
   flex-direction: column;
   padding: var(--space-5) var(--space-4);
@@ -23,7 +23,7 @@ body.app {
   gap: var(--space-2);
   font-weight: 800;
   font-size: var(--fs-lg);
-  color: #fff;
+  color: var(--sidebar-text-strong);
   margin-bottom: var(--space-6);
 }
 
@@ -38,7 +38,7 @@ body.app {
   gap: var(--space-3);
   padding: var(--space-3) var(--space-3);
   border-radius: var(--radius-sm);
-  color: #ccfbf1;
+  color: var(--sidebar-text);
   font-size: var(--fs-sm);
   font-weight: 500;
   background: none;
@@ -49,8 +49,8 @@ body.app {
 }
 
 .sidebar a:hover,
-.sidebar button.nav-link:hover { background: rgba(255, 255, 255, 0.08); color: #fff; }
-.sidebar a.active { background: rgba(255, 255, 255, 0.16); color: #fff; }
+.sidebar button.nav-link:hover { background: rgba(255, 255, 255, 0.08); color: var(--sidebar-text-strong); }
+.sidebar a.active { background: rgba(255, 255, 255, 0.16); color: var(--sidebar-text-strong); }
 .sidebar .nav-icon { width: 20px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
 .sidebar .nav-icon .icon { width: 18px; height: 18px; }
 .sidebar .sidebar-footer { border-top: 1px solid rgba(255, 255, 255, 0.15); padding-top: var(--space-3); }

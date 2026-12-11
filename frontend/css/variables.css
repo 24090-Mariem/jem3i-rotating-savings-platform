@@ -1,33 +1,36 @@
+
 :root {
-  /* Couleurs principales : vert (confiance, épargne) + or (valeur) */
-  --primary: #0f766e;
-  --primary-dark: #115e59;
-  --primary-light: #ccfbf1;
-  --primary-soft: #f0fdfa;
-  --accent: #d97706;
-  --accent-light: #fef3c7;
+  /* Couleurs principales */
+  --primary: #62021a;
+  --primary-dark: #600018;
+  --primary-light: #F4D3D8;       /* fond pâle (badges, avatars, focus) */
+  --primary-soft: #F9E9EB;
+
+  --accent: #4f030c;              /* rose profond : bouton secondaire, votes, invitations */
+  --accent-light: #FBEAEC;
 
   /* États */
-  --success: #15803d;
-  --success-bg: #dcfce7;
-  --warning: #b45309;
-  --warning-bg: #fef3c7;
-  --danger: #b91c1c;
-  --danger-bg: #fee2e2;
-  --info: #1d4ed8;
-  --info-bg: #dbeafe;
-  --neutral: #4b5563;
-  --neutral-bg: #f3f4f6;
+  --success: #2F7550;
+  --success-bg: #E4F2E8;
+  --warning: #8A5E14;
+  --warning-bg: #FBF1D9;
+  --danger: #B42336;
+  --danger-bg: #FCE8E8;
+  --info: #80627A;
+  --info-bg: #F1EAF0;
+  --neutral: #665F59;
+  --neutral-bg: #F3E6D5;
 
   /* Surfaces et texte */
-  --bg: #f5f7f6;
-  --surface: #ffffff;
-  --text: #1f2937;
-  --text-muted: #6b7280;
-  --border: #e5e7eb;
+  --bg: #FFF9F2;
+  --surface: #FFFFFF;
+  --text: #39252A;
+  --text-muted: #7A686E;
+  --border: #EDE1D8;
 
   /* Typographie */
-  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial, sans-serif;
   --fs-xs: 0.75rem;
   --fs-sm: 0.875rem;
   --fs-md: 1rem;
@@ -42,20 +45,108 @@
   --space-4: 1rem;
   --space-5: 1.5rem;
   --space-6: 2rem;
+
   --radius-sm: 6px;
   --radius: 10px;
   --radius-lg: 16px;
-  --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.06);
-  --shadow: 0 4px 16px rgba(16, 24, 40, 0.08);
+
+  --shadow-sm: 0 1px 2px rgba(128, 0, 32, 0.05);
+  --shadow: 0 4px 16px rgba(128, 0, 32, 0.08);
 
   --sidebar-width: 240px;
   --topbar-height: 64px;
 
-  /* Charte JEM3I (icônes) */
-  --brand-ink: #042B29;
-  --brand-ink-2: #021E1D;
-  --brand-turquoise: #5EB7BF;
-  --brand-sky: #CDEFF6;
-  --brand-orange: #D74728;
-  --brand-orange-light: #FBE5DF;
+  /* Charte JEM3I */
+  --brand-ink: #5b061b;
+  --brand-ink-2: #600018;
+  --brand-turquoise: #8c0e1d;
+  --brand-sky: #F3E6D5;
+  --brand-orange: #720713;
+  --brand-orange-light: #FBEAEC;
+
+  /* Rôles de couleur */
+  --on-primary: #FFFFFF;
+  --on-accent: #FFFFFF;
+  --primary-hover: #600018;
+  --success-solid: #39845D;
+  --danger-solid: #7b0e1c;
+
+  --input-bg: #FFFFFF;
+  --surface-2: #FBF3EA;           /* en-têtes de tableau, aperçus */
+  --surface-hover: #FCF2F3;
+  --notif-unread: #FBEFF1;
+  --toast-bg: #600018;
+  --sidebar-bg: #4b0114;
+  --sidebar-text: #F6DDE1;
+  --sidebar-text-strong: #FFFFFF;
+  --overlay: rgba(54, 0, 16, 0.50);
+
+  color-scheme: light;
+}
+
+/* MODE CLAIR */
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+/* MODE SOMBRE */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Couleurs principales */
+  --primary: #f7c3ca;
+  --primary-dark: #f7f2f3;
+  --primary-light: #54202F;
+  --primary-soft: #351D26;
+
+  --accent: #f8f6f7;
+  --accent-light: #45232D;
+
+  /* États */
+  --success: #80C99A;
+  --success-bg: #203A2B;
+  --warning: #F0C875;
+  --warning-bg: #41351F;
+  --danger: #F28A80;
+  --danger-bg: #432421;
+  --info: #B9A0B7;
+  --info-bg: #382B38;
+  --neutral: #C7BDB7;
+  --neutral-bg: #39302D;
+
+  /* Surfaces et texte */
+  --bg: #1D1519;
+  --surface: #2A1E23;
+  --text: #FFF9F2;
+  --text-muted: #C6B4B8;
+  --border: #49323A;
+
+  /* Ombres */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+
+  /* Charte JEM3I */
+  --brand-ink: #E78391;
+  --brand-ink-2: #F3B1B9;
+  --brand-turquoise: #D45060;
+  --brand-sky: #351D26;
+  --brand-orange: #E78391;
+  --brand-orange-light: #45232D;
+
+  /* Rôles de couleur */
+  --on-primary: #2A0A12;
+  --on-accent: #2A0A12;
+  --primary-hover: #f7a8b1;
+  --success-solid: #2F7A52;       /* fonds avec texte blanc */
+  --danger-solid: #B42336;
+
+  --input-bg: #251A1F;
+  --surface-2: #35252C;
+  --surface-hover: #432B34;
+  --notif-unread: #351D26;
+  --toast-bg: #600018;
+  --sidebar-bg: #260D15;
+  --sidebar-text: #F6DDE1;
+  --sidebar-text-strong: #FFFFFF;
+  --overlay: rgba(0, 0, 0, 0.65);
 }
