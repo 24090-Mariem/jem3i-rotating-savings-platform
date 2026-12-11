@@ -41,3 +41,11 @@
   .hero { grid-template-columns: 1fr; }
   .landing-nav .nav-links a:not(.btn) { display: none; }
 }
+
+/* Icône profil (connexion / compte) */
+.landing-nav .nav-links a.nav-profile {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 40px; height: 40px; border-radius: 50%;
+  background: var(--primary); color: #fff;
+}
+.landing-nav .nav-links a.nav-profile:hover { background: var(--primary-dark); }
