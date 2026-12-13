@@ -1,42 +1,64 @@
-
+/* =====================================================================
+   Identité JEM3I : répartition 40 / 30 / 20 / 10
+   - 40 % blanc   #FFFFFF : fonds et surfaces
+   - 30 % noir    #000000 : texte, navigation, haut de page, barre latérale, pied de page
+   - 20 % turquoise : deux nuances, et deux seulement
+       --turquoise-light #60FFF1 : aplats (boutons principaux, élément actif, bénéficiaire)
+       --turquoise       #35D1C4 : accents sur fond noir (landing, chiffres clés), bordures
+   - 10 % vert profond #18403C : liens, titres de groupes, éléments déjà validés
+   Le turquoise sert de FOND (texte noir dessus), jamais de couleur de texte
+   sur blanc. Sur noir, il peut servir de texte.
+   Typographie : Reem Kufi (titres, marque) + Readex Pro (texte, chiffres).
+   ===================================================================== */
 :root {
-  /* Couleurs principales */
-  --primary: #62021a;
-  --primary-dark: #600018;
-  --primary-light: #F4D3D8;       /* fond pâle (badges, avatars, focus) */
-  --primary-soft: #F9E9EB;
+  /* Les 4 couleurs de la charte */
+  --white: #FFFFFF;
+  --black: #000000;
+  --turquoise: #35D1C4;
+  --turquoise-light: #60FFF1;
+  --teal: #18403C;
 
-  --accent: #4f030c;              /* rose profond : bouton secondaire, votes, invitations */
-  --accent-light: #FBEAEC;
+  /* Couleurs principales */
+  --primary: #18403C;             /* liens, focus, éléments actifs sur blanc */
+  --primary-dark: #0F2B28;
+  --primary-light: #CDEDE9;       /* fond pâle (badges, avatars, focus) */
+  --primary-soft: #EBF7F5;
+
+  --accent: var(--turquoise-light); /* boutons principaux, bénéficiaire du tour */
+  --accent-hover: #8CFFF5;
+  --accent-border: #2BBFB2;       /* détache le bouton turquoise du fond blanc */
+  --accent-light: #DFFFFC;
 
   /* États */
-  --success: #2F7550;
-  --success-bg: #E4F2E8;
-  --warning: #8A5E14;
-  --warning-bg: #FBF1D9;
-  --danger: #B42336;
-  --danger-bg: #FCE8E8;
-  --info: #80627A;
-  --info-bg: #F1EAF0;
-  --neutral: #665F59;
-  --neutral-bg: #F3E6D5;
+  --success: #0E6B51;
+  --success-bg: #DDF4EA;
+  --warning: #7A5300;
+  --warning-bg: #FCF0CF;
+  --danger: #B0222A;
+  --danger-bg: #FBE4E3;
+  --info: #18403C;
+  --info-bg: #E4F3F1;
+  --neutral: #4A5553;
+  --neutral-bg: #EEF2F1;
 
   /* Surfaces et texte */
-  --bg: #FFF9F2;
+  --bg: #FFFFFF;
   --surface: #FFFFFF;
-  --text: #39252A;
-  --text-muted: #7A686E;
-  --border: #EDE1D8;
+  --text: #000000;
+  --text-muted: #4A5553;
+  --border: #DCE3E2;
 
   /* Typographie */
-  --font: system-ui, -apple-system, "Segoe UI", Roboto,
-          "Helvetica Neue", Arial, sans-serif;
+  --font: "Readex Pro", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-display: "Reem Kufi", "Readex Pro", system-ui, sans-serif;
+  /* Échelle modulaire (quarte juste, 1.333) */
   --fs-xs: 0.75rem;
   --fs-sm: 0.875rem;
   --fs-md: 1rem;
-  --fs-lg: 1.25rem;
-  --fs-xl: 1.75rem;
-  --fs-2xl: 2.5rem;
+  --fs-lg: 1.333rem;
+  --fs-xl: 1.777rem;
+  --fs-2xl: 2.369rem;
+  --fs-3xl: 3.157rem;
 
   /* Espacements, rayons, ombres */
   --space-1: 0.25rem;
@@ -46,40 +68,45 @@
   --space-5: 1.5rem;
   --space-6: 2rem;
 
-  --radius-sm: 6px;
-  --radius: 10px;
-  --radius-lg: 16px;
+  /* Hiérarchie des rayons : contrôles < cartes < panneaux */
+  --radius-sm: 8px;
+  --radius: 14px;
+  --radius-lg: 22px;
 
-  --shadow-sm: 0 1px 2px rgba(128, 0, 32, 0.05);
-  --shadow: 0 4px 16px rgba(128, 0, 32, 0.08);
+  --shadow-sm: 0 1px 0 rgba(0, 0, 0, 0.04);
+  --shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.3);
 
-  --sidebar-width: 240px;
+  --sidebar-width: 248px;
   --topbar-height: 64px;
 
-  /* Charte JEM3I */
-  --brand-ink: #5b061b;
-  --brand-ink-2: #600018;
-  --brand-turquoise: #8c0e1d;
-  --brand-sky: #F3E6D5;
-  --brand-orange: #720713;
-  --brand-orange-light: #FBEAEC;
+  /* Icônes décoratives et texte atténué sur fond noir */
+  --icon-color: #18403C;
+  --on-dark-muted: #BFCBC9;
+
+  /* Taille minimale d'une cible tactile */
+  --tap: 44px;
+  --bottom-nav-height: 64px;
 
   /* Rôles de couleur */
   --on-primary: #FFFFFF;
-  --on-accent: #FFFFFF;
-  --primary-hover: #600018;
-  --success-solid: #39845D;
-  --danger-solid: #7b0e1c;
+  --on-accent: #000000;
+  --primary-hover: #0F2B28;
+  --success-solid: #0E7A5C;
+  --danger-solid: #B0222A;
 
   --input-bg: #FFFFFF;
-  --surface-2: #FBF3EA;           /* en-têtes de tableau, aperçus */
-  --surface-hover: #FCF2F3;
-  --notif-unread: #FBEFF1;
-  --toast-bg: #600018;
-  --sidebar-bg: #4b0114;
-  --sidebar-text: #F6DDE1;
-  --sidebar-text-strong: #FFFFFF;
-  --overlay: rgba(54, 0, 16, 0.50);
+  --surface-2: #F4F7F7;           /* en-têtes de tableau, aperçus */
+  --surface-hover: #F0FBFA;
+  --notif-unread: #EBF7F5;
+  --toast-bg: #000000;
+  --sidebar-bg: #FFFFFF;
+  --sidebar-text: #4A5553;
+  --sidebar-text-strong: #000000;
+  --sidebar-border: #DCE3E2;
+  --sidebar-hover: #F0FBFA;
+  --sidebar-active-bg: #60FFF1;   /* turquoise, texte noir */
+  --sidebar-active-text: #000000;
+  --overlay: rgba(0, 0, 0, 0.6);
 
   color-scheme: light;
 }
@@ -89,64 +116,65 @@
   color-scheme: light;
 }
 
-/* MODE SOMBRE */
+/* MODE SOMBRE : le noir devient le fond, le turquoise passe au texte actif */
 :root[data-theme="dark"] {
   color-scheme: dark;
 
   /* Couleurs principales */
-  --primary: #f7c3ca;
-  --primary-dark: #f7f2f3;
-  --primary-light: #54202F;
-  --primary-soft: #351D26;
+  --primary: #60FFF1;
+  --primary-dark: #B5FFF8;
+  --primary-light: #18403C;
+  --primary-soft: #0E2624;
 
-  --accent: #f8f6f7;
-  --accent-light: #45232D;
+  --accent: var(--turquoise-light);
+  --accent-hover: #A8FFF8;
+  --accent-border: var(--turquoise-light);
+  --accent-light: #18403C;
 
   /* États */
-  --success: #80C99A;
-  --success-bg: #203A2B;
-  --warning: #F0C875;
-  --warning-bg: #41351F;
-  --danger: #F28A80;
-  --danger-bg: #432421;
-  --info: #B9A0B7;
-  --info-bg: #382B38;
-  --neutral: #C7BDB7;
-  --neutral-bg: #39302D;
+  --success: #7DD3B0;
+  --success-bg: #12362C;
+  --warning: #F3CD6B;
+  --warning-bg: #3A3016;
+  --danger: #F5958F;
+  --danger-bg: #43201F;
+  --info: #9FE6DF;
+  --info-bg: #142D2A;
+  --neutral: #B4C2C0;
+  --neutral-bg: #1A2826;
 
   /* Surfaces et texte */
-  --bg: #1D1519;
-  --surface: #2A1E23;
-  --text: #FFF9F2;
-  --text-muted: #C6B4B8;
-  --border: #49323A;
+  --bg: #000000;
+  --surface: #0B1514;
+  --text: #FFFFFF;
+  --text-muted: #A9B8B6;
+  --border: #223734;
 
   /* Ombres */
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
-  --shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+  --shadow-sm: 0 1px 0 rgba(0, 0, 0, 0.4);
+  --shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.8);
 
-  /* Charte JEM3I */
-  --brand-ink: #E78391;
-  --brand-ink-2: #F3B1B9;
-  --brand-turquoise: #D45060;
-  --brand-sky: #351D26;
-  --brand-orange: #E78391;
-  --brand-orange-light: #45232D;
+  /* Icônes décoratives */
+  --icon-color: #60FFF1;
 
   /* Rôles de couleur */
-  --on-primary: #2A0A12;
-  --on-accent: #2A0A12;
-  --primary-hover: #f7a8b1;
-  --success-solid: #2F7A52;       /* fonds avec texte blanc */
-  --danger-solid: #B42336;
+  --on-primary: #000000;
+  --on-accent: #000000;
+  --primary-hover: #A8FFF8;
+  --success-solid: #0E7A5C;       /* fonds avec texte blanc */
+  --danger-solid: #B0222A;
 
-  --input-bg: #251A1F;
-  --surface-2: #35252C;
-  --surface-hover: #432B34;
-  --notif-unread: #351D26;
-  --toast-bg: #600018;
-  --sidebar-bg: #260D15;
-  --sidebar-text: #F6DDE1;
+  --input-bg: #050C0B;
+  --surface-2: #10201E;
+  --surface-hover: #132724;
+  --notif-unread: #0E2624;
+  --toast-bg: #18403C;
+  --sidebar-bg: #000000;
+  --sidebar-text: #BFCBC9;
   --sidebar-text-strong: #FFFFFF;
-  --overlay: rgba(0, 0, 0, 0.65);
+  --sidebar-border: #1A2826;
+  --sidebar-hover: rgba(255, 255, 255, 0.08);
+  --sidebar-active-bg: rgba(96, 255, 241, 0.12);
+  --sidebar-active-text: #60FFF1;
+  --overlay: rgba(0, 0, 0, 0.75);
 }

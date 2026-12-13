@@ -1,4 +1,4 @@
-import { $, applyBranding, getParam, setLoading, errorMessage, toast, showFlash } from '../utils/helpers.js';
+import { $, applyBranding, getParam, setLoading, errorMessage, flash, showFlash } from '../utils/helpers.js';
 import { isEmail, setFieldError, clearErrors } from '../utils/validators.js';
 import { redirectIfAuthenticated } from '../utils/guards.js';
 import { signIn } from '../services/auth.service.js';
@@ -56,7 +56,8 @@ form.addEventListener('submit', async (e) => {
   setLoading(btn, true, 'Connexion…');
   try {
     await signIn(email, password, $('#remember').checked);
-    toast('Connexion réussie', 'success');
+    // Affiché sur la page d'arrivée (un toast ici disparaîtrait avec la redirection)
+    flash('Connexion réussie');
     window.location.replace(safeRedirect());
   } catch (err) {
     showAlert(errorMessage(err));

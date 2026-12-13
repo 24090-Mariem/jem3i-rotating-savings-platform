@@ -4,7 +4,7 @@ import {
 } from '../utils/helpers.js';
 import { formatMoney, formatDate, formatDateTime, AUDIT_LABELS, label } from '../utils/formatters.js';
 import { requireGroupAccess, accessDeniedHtml } from '../utils/guards.js';
-import { getContribution } from '../services/contribution.service.js';
+import { getContribution, canReviewContribution } from '../services/contribution.service.js';
 import { getEntityHistory } from '../services/group.service.js';
 import {
   getProofs, getProofUrl, uploadAndSubmitProof, validateProofFile, confirmContribution, rejectContribution,
@@ -52,12 +52,18 @@ function render() {
   const { contribution: c, proofs, history, isOwner, isAdmin } = state;
   const latest = proofs[0];
   const canUpload = isOwner && c.status !== 'confirmed';
-  const canReview = isAdmin && c.status === 'submitted';
+  // Un responsable ne vérifie pas son propre justificatif
+  const canReview = isAdmin && canReviewContribution(c, ctx.user.id);
 
   $('#page').innerHTML = `
     <div class="page-header">
       <div>
-        <a href="contributions.html?id=${c.group_id}" class="small">${icon('arrow-left')} Contributions de « ${escapeHtml(c.group_name)} »</a>
+        <nav class="breadcrumb" aria-label="Fil d'Ariane">
+          <a href="my-groups.html">Mes groupes</a><span class="sep" aria-hidden="true">›</span>
+          <a href="group-details.html?id=${c.group_id}">${escapeHtml(c.group_name)}</a><span class="sep" aria-hidden="true">›</span>
+          <a href="contributions.html?id=${c.group_id}">Contributions</a><span class="sep" aria-hidden="true">›</span>
+          <span aria-current="page">Cycle ${c.cycle_number}</span>
+        </nav>
         <h1>Contribution — cycle ${c.cycle_number}</h1>
         <p>${escapeHtml(c.member_name)}${isOwner ? ' (vous)' : ''}</p>
       </div>
@@ -73,7 +79,7 @@ function render() {
     <div class="grid grid-2">
       <div class="stack">
         <div class="card">
-          <h3>Informations</h3>
+          <h2>Informations</h2>
           <dl class="info-grid">
             <div><dt>Membre</dt><dd>${escapeHtml(c.member_name)}</dd></div>
             <div><dt>Montant attendu</dt><dd>${formatMoney(c.expected_amount, c.currency)}</dd></div>
@@ -86,7 +92,7 @@ function render() {
 
         ${canReview ? `
           <div class="card">
-            <h3>Vérification (responsable)</h3>
+            <h2>Vérification (responsable)</h2>
             <p class="muted small">Vérifiez que le montant et la référence correspondent avant de confirmer.
               Une confirmation est définitive et journalisée.</p>
             <div class="row">
@@ -97,11 +103,17 @@ function render() {
 
         ${canUpload ? `
           <div class="card">
-            <h3>${c.status === 'submitted' ? 'Remplacer le justificatif (avant examen)' : 'Soumettre un justificatif'}</h3>
+            <h2>${c.status === 'submitted' ? 'Remplacer le justificatif (avant examen)' : 'Soumettre un justificatif'}</h2>
             <form class="form" id="proof-form">
+              <p class="muted small">Montant à verser : <strong>${formatMoney(c.expected_amount, c.currency)}</strong>. Payez en dehors de l'application, puis envoyez la preuve ici.</p>
+              <div class="proof-pick">
+                <label class="btn btn-outline" for="proof-camera">${icon('camera')} Prendre une photo du reçu</label>
+                <input type="file" id="proof-camera" accept="image/*" capture="environment" class="sr-only">
+              </div>
               <label class="drop-zone" id="drop-zone" for="proof-file">
-                ${icon('paperclip')}<span id="file-label">Cliquez ou glissez la photo du reçu (JPG, PNG, PDF — 5 Mo max)</span>
-                <input type="file" id="proof-file" accept="image/png,image/jpeg,image/webp,application/pdf" hidden>
+                ${icon('paperclip')}<span id="file-label">Choisissez ou glissez le fichier du reçu</span>
+                <span class="hint-inline">JPG, PNG, WEBP ou PDF — 5 Mo maximum</span>
+                <input type="file" id="proof-file" accept="image/png,image/jpeg,image/webp,application/pdf" class="sr-only">
               </label>
               <div class="field">
                 <label for="proof-note">Note (référence de transaction, moyen de paiement…)</label>
@@ -112,20 +124,20 @@ function render() {
           </div>` : ''}
 
         <div class="card">
-          <div class="card-header"><h3>Un problème ?</h3>
-            <a class="btn btn-outline btn-sm" href="disputes.html?id=${c.group_id}&contribution=${c.id}">Signaler un problème</a></div>
-          <p class="muted small">Un litige n'efface jamais une opération : il est suivi par le responsable.</p>
+          <div class="card-header"><h2>Un problème ?</h2>
+            <a class="btn btn-outline btn-sm" href="disputes.html?id=${c.group_id}&contribution=${c.id}">Signaler un litige</a></div>
+          <p class="muted small">Un litige n'efface jamais une opération : il est suivi par le responsable du groupe.</p>
         </div>
       </div>
 
       <div class="stack">
         <div class="card">
-          <h3>Justificatif</h3>
+          <h2>Justificatif</h2>
           ${latest ? proofPreview(latest) : emptyBlock(isOwner || isAdmin ? 'Aucun justificatif soumis.' : 'Les justificatifs ne sont visibles que par le membre et le responsable.', icon('receipt'))}
         </div>
 
         ${proofs.length > 1 ? `
-          <div class="card"><h3>Justificatifs précédents</h3>
+          <div class="card"><h2>Justificatifs précédents</h2>
             <div class="list">${proofs.slice(1).map((p) => `
               <div class="list-item">
                 <div><div class="title">${formatDateTime(p.created_at)}</div>
@@ -134,7 +146,7 @@ function render() {
               </div>`).join('')}</div></div>` : ''}
 
         <div class="card">
-          <h3>Historique de vérification</h3>
+          <h2>Historique de vérification</h2>
           ${history.length ? `<ul class="timeline">${history.map((h) => `
             <li><strong>${label(AUDIT_LABELS, h.action)}</strong><br>
               <span class="muted">${escapeHtml(h.actor?.full_name || 'Système')} · ${formatDateTime(h.created_at)}</span>
@@ -173,9 +185,20 @@ function bindEvents() {
   const form = $('#proof-form');
   if (form) {
     const input = $('#proof-file');
+    const camera = $('#proof-camera');
     const zone = $('#drop-zone');
-    const showFile = () => { $('#file-label').textContent = input.files[0] ? input.files[0].name : $('#file-label').textContent; };
+    let selected = null;
+    const pick = (file) => {
+      if (!file) return;
+      selected = file;
+      const problem = validateProofFile(file);
+      $('#file-label').textContent = problem ? problem : `✓ ${file.name}`;
+      zone.classList.toggle('has-file', !problem);
+      zone.classList.toggle('has-error', Boolean(problem));
+    };
+    const showFile = () => pick(input.files[0]);
     input.addEventListener('change', showFile);
+    camera.addEventListener('change', () => pick(camera.files[0]));
     zone.addEventListener('dragover', (e) => { e.preventDefault(); zone.classList.add('dragover'); });
     zone.addEventListener('dragleave', () => zone.classList.remove('dragover'));
     zone.addEventListener('drop', (e) => {
@@ -186,9 +209,14 @@ function bindEvents() {
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const file = input.files[0];
+      const file = selected || input.files[0];
       const problem = validateProofFile(file);
-      if (problem) return toast(problem, 'error');
+      if (problem) {
+        $('#file-label').textContent = problem;
+        zone.classList.add('has-error');
+        input.focus();
+        return;
+      }
       const btn = $('#submit-proof');
       setLoading(btn, true, 'Envoi…');
       try {

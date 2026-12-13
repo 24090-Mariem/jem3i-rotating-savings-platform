@@ -4,9 +4,9 @@
 </div>
 <div class="topbar-actions">
   <button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-label="Changer de thème (clair / sombre)" title="Changer de thème"><span class="icon icon-mask icon-moon" data-icon="moon" aria-hidden="true"></span><span class="icon icon-mask icon-sun" data-icon="sun" aria-hidden="true"></span></button>
-  <button type="button" class="icon-btn" data-action="notifications" aria-label="Notifications">
+  <button type="button" class="icon-btn" data-action="notifications" aria-label="Notifications" aria-expanded="false" aria-controls="notif-panel">
     <span class="icon icon-mask" data-icon="bell" aria-hidden="true"></span><span class="badge-count hidden" data-notif-count>0</span>
   </button>
   <button type="button" class="avatar" data-action="profile" data-user-initials aria-label="Mon profil">?</button>
-  <div class="notif-panel" id="notif-panel" hidden></div>
+  <div class="notif-panel" id="notif-panel" role="region" aria-labelledby="notif-title" hidden></div>
 </div>

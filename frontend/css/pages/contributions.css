@@ -9,9 +9,20 @@
 .proof-placeholder { padding: var(--space-6); text-align: center; color: var(--text-muted); font-size: var(--fs-sm); }
 .timeline { list-style: none; margin: 0; padding: 0; }
 .timeline li { position: relative; padding: 0 0 var(--space-4) var(--space-5); font-size: var(--fs-sm); }
-.timeline li::before { content: ""; position: absolute; left: 6px; top: 6px; width: 10px; height: 10px; border-radius: 50%; background: var(--primary); }
+.timeline li::before { content: ""; position: absolute; left: 5px; top: 5px; width: 12px; height: 12px; border-radius: 50%; background: var(--surface); border: 3px solid var(--primary); }
 .timeline li::after { content: ""; position: absolute; left: 10px; top: 18px; bottom: 0; width: 2px; background: var(--border); }
 .timeline li:last-child::after { display: none; }
 .drop-zone { border: 2px dashed var(--border); border-radius: var(--radius); padding: var(--space-5); text-align: center; color: var(--text-muted); cursor: pointer; }
-.drop-zone > .icon { display: block; width: 24px; height: 24px; margin: 0 auto var(--space-2); color: var(--brand-ink); }
+.drop-zone > .icon { display: block; width: 24px; height: 24px; margin: 0 auto var(--space-2); color: var(--icon-color); }
 .drop-zone:hover, .drop-zone.dragover { border-color: var(--primary); background: var(--primary-soft); }
+
+.drop-zone { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.drop-zone:focus-within { outline: 2px solid var(--primary); outline-offset: 2px; }
+.drop-zone.has-file { border-style: solid; border-color: var(--success); background: var(--success-bg); color: var(--success); }
+.drop-zone.has-error { border-color: var(--danger); background: var(--danger-bg); color: var(--danger); }
+.proof-pick { display: none; }
+/* Sur les appareils tactiles, la photo directe est proposée en premier */
+@media (pointer: coarse) {
+  .proof-pick { display: block; }
+  .proof-pick .btn { width: 100%; }
+}

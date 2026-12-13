@@ -7,9 +7,12 @@ import { getGroupContributions } from '../services/contribution.service.js';
 import { getDisputes, createDispute, updateDisputeStatus } from '../services/dispute.service.js';
 import { statusBadge } from '../components/status-badge.js';
 import { icon } from '../utils/icons.js';
+import { groupHeader, loadGroupCounts } from '../components/group-header.js';
 
 const groupId = getParam('id');
 const preselected = getParam('contribution');
+// Le formulaire s'ouvre directement si l'on arrive depuis « Signaler un litige »
+let formOpen = Boolean(preselected) || getParam('new') === '1';
 let state = {};
 
 const ctx = await initAppShell({ active: 'groups' });
@@ -21,12 +24,18 @@ async function load() {
   if (!access.allowed) { page.innerHTML = accessDeniedHtml(access.reason); return; }
 
   try {
-    const [group, disputes, contributions] = await Promise.all([
-      getGroup(groupId), getDisputes(groupId), getGroupContributions(groupId),
+    const disputesPromise = getDisputes(groupId);
+    const contributionsPromise = getGroupContributions(groupId);
+    const [group, disputes, contributions, counts] = await Promise.all([
+      getGroup(groupId), disputesPromise, contributionsPromise,
+      loadGroupCounts(groupId, {
+        isAdmin: access.isAdmin, viewerId: ctx.user.id,
+        have: { contributions: contributionsPromise, disputes: disputesPromise },
+      }),
     ]);
     // Un membre signale ses propres contributions ; l'admin peut référencer n'importe laquelle
     const selectable = contributions.filter((c) => access.isAdmin || c.user_id === ctx.user.id || c.id === preselected);
-    state = { group, disputes, contributions, selectable, isAdmin: access.isAdmin };
+    state = { group, disputes, contributions, selectable, counts, isAdmin: access.isAdmin };
     render();
   } catch (err) {
     page.innerHTML = `<div class="alert alert-danger">${escapeHtml(errorMessage(err))}</div>`;
@@ -39,22 +48,23 @@ function contributionLabel(id) {
 }
 
 function render() {
-  const { group, disputes, selectable, isAdmin } = state;
+  const { group, disputes, selectable, isAdmin, counts } = state;
   const open = disputes.filter((d) => ['open', 'in_review'].includes(d.status)).length;
 
   $('#page').innerHTML = `
-    <div class="page-header">
+    ${groupHeader({ groupId, group, active: 'disputes', section: 'Litiges', counts })}
+    <div class="sub-head">
       <div>
-        <a href="group-details.html?id=${groupId}" class="small">${icon('arrow-left')} ${escapeHtml(group.name)}</a>
-        <h1>Litiges</h1>
-        <p>${isAdmin ? 'Examinez et résolvez les désaccords du groupe.' : 'Signalez un problème au responsable du groupe.'}
+        <h2>Litiges</h2>
+        <p>${isAdmin ? 'Examinez et résolvez les désaccords du groupe.' : 'Un paiement mal enregistré, un désaccord ? Prévenez le responsable du groupe.'}
           ${open ? ` · <strong>${open}</strong> en cours` : ''}</p>
       </div>
+      <button class="btn ${formOpen ? 'btn-outline' : 'btn-primary'}" id="toggle-form" aria-expanded="${formOpen}" aria-controls="dispute-form">
+        ${formOpen ? `${icon('x')} Fermer le formulaire` : `${icon('plus')} Signaler un litige`}</button>
     </div>
-
-    <div class="disputes-layout">
-      <form class="card form" id="dispute-form">
-        <h3>Ouvrir un litige</h3>
+    <div class="disputes-layout ${formOpen ? '' : 'form-closed'}">
+      <form class="card form" id="dispute-form" ${formOpen ? '' : 'hidden'}>
+        <h3>Signaler un litige</h3>
         <div class="field">
           <label for="d-title">Sujet *</label>
           <input class="input" id="d-title" required maxlength="120" placeholder="Paiement envoyé mais marqué en retard">
@@ -71,7 +81,8 @@ function render() {
           <textarea class="input" id="d-description" required maxlength="2000" placeholder="Expliquez la situation (date, moyen de paiement, référence…)"></textarea>
         </div>
         <p class="hint muted small">Les pièces jointes pourront être ajoutées dans une prochaine version ; joignez la référence de transaction dans la description.</p>
-        <button class="btn btn-primary" type="submit" id="d-submit">Soumettre le litige</button>
+        <span class="error-text" id="d-error" role="alert"></span>
+        <button class="btn btn-primary" type="submit" id="d-submit">Envoyer au responsable</button>
       </form>
 
       <div class="stack" id="dispute-list">
@@ -94,7 +105,7 @@ function render() {
                 ${d.contribution_id ? `<a class="btn btn-ghost btn-sm" href="contribution-details.html?id=${d.contribution_id}">Voir la contribution</a>` : ''}
               </div>` : ''}
           </article>`).join('')
-        : `<div class="card">${emptyBlock(isAdmin ? 'Aucun litige dans ce groupe.' : 'Vous n\'avez ouvert aucun litige.', icon('scale'))}</div>`}
+        : `<div class="card">${emptyBlock(isAdmin ? 'Aucun litige dans ce groupe.' : 'Vous n\'avez signalé aucun litige.', icon('scale'))}</div>`}
       </div>
     </div>`;
 
@@ -102,18 +113,26 @@ function render() {
 }
 
 function bindEvents() {
+  $('#toggle-form').addEventListener('click', () => {
+    formOpen = !formOpen;
+    render();
+    if (formOpen) $('#d-title').focus();
+  });
   $('#dispute-form').addEventListener('submit', async (e) => {
     e.preventDefault();
     const title = $('#d-title').value.trim();
     const description = $('#d-description').value.trim();
-    if (title.length < 3 || description.length < 3) return toast('Sujet et description obligatoires.', 'error');
+    $('#d-error').textContent = '';
+    if (title.length < 3) { $('#d-error').textContent = 'Indiquez un sujet (3 caractères minimum).'; $('#d-title').focus(); return; }
+    if (description.length < 3) { $('#d-error').textContent = 'Décrivez la situation.'; $('#d-description').focus(); return; }
     const btn = $('#d-submit');
     setLoading(btn, true, 'Envoi…');
     try {
       await createDispute({
         groupId, userId: ctx.user.id, contributionId: $('#d-contribution').value, title, description,
       });
-      toast('Litige ouvert. Le responsable a été notifié.', 'success');
+      toast('Litige signalé. Le responsable a été notifié.', 'success');
+      formOpen = false;
       await load();
     } catch (err) {
       toast(errorMessage(err), 'error');

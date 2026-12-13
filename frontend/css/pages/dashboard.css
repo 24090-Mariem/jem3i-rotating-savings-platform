@@ -1,10 +1,9 @@
 /* ---------- Dashboard ---------- */
 .dashboard-grid { display: grid; grid-template-columns: 2fr 1fr; gap: var(--space-4); margin-top: var(--space-4); }
-.quick-actions { display: flex; gap: var(--space-2); flex-wrap: wrap; }
 .alert-item { display: flex; gap: var(--space-3); padding: var(--space-3) 0; border-bottom: 1px solid var(--border); font-size: var(--fs-sm); }
 .alert-item:last-child { border-bottom: 0; }
-.alert-item .alert-icon { display: inline-flex; flex-shrink: 0; padding-top: 1px; color: var(--brand-ink); }
+.alert-item .alert-icon { display: inline-flex; flex-shrink: 0; padding-top: 1px; color: var(--icon-color); }
 .alert-item .alert-icon .icon { width: 18px; height: 18px; }
-.alert-item .alert-icon .icon-alert { color: var(--brand-orange); }
+.alert-item .alert-icon .icon-alert { color: var(--danger); }
 .invitation-card { border-left: 4px solid var(--accent); }
 @media (max-width: 1024px) { .dashboard-grid { grid-template-columns: 1fr; } }

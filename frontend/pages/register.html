@@ -38,10 +38,11 @@
       <div class="field">
         <label for="password">Mot de passe</label>
         <div class="input-group">
-          <input class="input" type="password" id="password" autocomplete="new-password" required>
-          <button type="button" class="input-addon" id="toggle-password">Afficher</button>
+          <input class="input" type="password" id="password" autocomplete="new-password" required aria-describedby="password-hint">
+          <button type="button" class="input-addon" id="toggle-password" aria-controls="password confirmPassword">Afficher</button>
         </div>
-        <span class="hint">8 caractères minimum, avec au moins une lettre et un chiffre.</span>
+        <div class="strength" id="strength" data-level="0" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+        <span class="hint" id="password-hint">8 caractères minimum, avec au moins une lettre et un chiffre.</span>
         <span class="error-text" data-error-for="password"></span>
       </div>
       <div class="field">

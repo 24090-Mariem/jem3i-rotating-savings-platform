@@ -17,6 +17,35 @@ $('#toggle-password').addEventListener('click', (e) => {
   e.currentTarget.textContent = show ? 'Masquer' : 'Afficher';
 });
 
+// Force du mot de passe et correspondance, en direct
+const LEVEL_LABELS = ['', 'Trop faible', 'Moyen', 'Bon', 'Excellent'];
+function strength(value) {
+  if (!value) return 0;
+  if (passwordIssues(value).length) return 1;
+  let score = 2;
+  if (value.length >= 12) score += 1;
+  if (/[^A-Za-z0-9]/.test(value) || (/[a-z]/.test(value) && /[A-Z]/.test(value))) score += 1;
+  return Math.min(score, 4);
+}
+$('#password').addEventListener('input', () => {
+  const v = $('#password').value;
+  const level = strength(v);
+  $('#strength').dataset.level = String(level);
+  const issues = passwordIssues(v);
+  $('#password-hint').textContent = !v
+    ? '8 caractères minimum, avec au moins une lettre et un chiffre.'
+    : issues.length ? `Il manque : ${issues.join(', ')}.` : `Force : ${LEVEL_LABELS[level]}.`;
+  if ($('#confirmPassword').value) checkConfirm();
+});
+function checkConfirm() {
+  const ok = $('#confirmPassword').value === $('#password').value;
+  setFieldError($('#confirmPassword'), ok ? '' : 'Les mots de passe ne correspondent pas.');
+}
+$('#confirmPassword').addEventListener('blur', () => { if ($('#confirmPassword').value) checkConfirm(); });
+$('#confirmPassword').addEventListener('input', () => {
+  if ($('#confirmPassword').classList.contains('invalid')) checkConfirm();
+});
+
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
   clearErrors(form);
