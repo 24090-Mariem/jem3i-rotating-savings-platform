@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="frontend/css/pages/landing.css">
 </head>
 <body class="landing">
-  <div class="landing-nav-wrap">
+  <header class="landing-nav-wrap">
     <nav class="landing-nav" aria-label="Navigation principale">
       <a class="brand" href="index.html"><img src="frontend/assets/logo/logo.svg" alt=""><span data-app-name>JEM3I</span></a>
       <div class="nav-links">
@@ -25,111 +25,96 @@
         </a>
       </div>
     </nav>
-  </div>
+  </header>
 
   <main>
-    <!-- Section 1 — Présentation -->
-    <section class="intro" id="intro">
-      <div class="intro-glow" aria-hidden="true"></div>
+    <!-- Section 1 — Présentation : l'anneau de rotation -->
+    <section class="intro" id="intro" aria-labelledby="intro-title">
       <div class="intro-content">
-        <div class="intro-brand">
-          <span class="intro-logo"><img src="frontend/assets/logo/logo.svg" alt="Logo JEM3I" width="40" height="40"></span>
-          <span class="intro-name" data-app-name>JEM3I</span>
+        <h1 class="intro-tagline" id="intro-title">Le pot fait le tour. Chacun sait où il en&nbsp;est.</h1>
+        <p class="intro-text">JEM3I organise vos tontines : qui cotise, qui a payé, et à qui revient le pot ce mois-ci. Les paiements se font en dehors de l'application, le responsable du groupe les vérifie.</p>
+        <div class="intro-actions">
+          <a class="btn btn-primary btn-lg" href="frontend/pages/login.html" data-access>Accéder à <span data-app-name>JEM3I</span></a>
+          <a class="intro-link" href="#how">Voir le fonctionnement</a>
         </div>
-        <h1 class="intro-tagline">Épargner ensemble, <span>en toute confiance.</span></h1>
-        <p class="intro-text">JEM3I facilite l'organisation des tontines, le suivi des cotisations et la gestion des versements, pour chaque membre du groupe.</p>
-        <a class="btn btn-glow btn-lg" href="frontend/pages/login.html" data-access>
-          <span>Accéder à <span data-app-name>JEM3I</span></span>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
-        </a>
       </div>
+
+      <figure class="ring" aria-labelledby="ring-caption">
+        <svg class="ring-svg" viewBox="0 0 400 400" aria-hidden="true">
+          <circle class="ring-track" cx="200" cy="200" r="150"/>
+          <path class="ring-progress" d="M200 50 A150 150 0 0 1 306.07 306.07" pathLength="100"/>
+          <g class="ring-members">
+            <g class="m done"><circle cx="200" cy="50" r="22"/><text x="200" y="50">F</text></g>
+            <g class="m done"><circle cx="306.07" cy="93.93" r="22"/><text x="306.07" y="93.93">K</text></g>
+            <g class="m done"><circle cx="350" cy="200" r="22"/><text x="350" y="200">M</text></g>
+            <g class="m now"><circle cx="306.07" cy="306.07" r="22"/><text x="306.07" y="306.07">A</text></g>
+            <g class="m"><circle cx="200" cy="350" r="22"/><text x="200" y="350">V</text></g>
+            <g class="m"><circle cx="93.93" cy="306.07" r="22"/><text x="93.93" y="306.07">L</text></g>
+            <g class="m"><circle cx="50" cy="200" r="22"/><text x="50" y="200">S</text></g>
+            <g class="m"><circle cx="93.93" cy="93.93" r="22"/><text x="93.93" y="93.93">Z</text></g>
+          </g>
+          <g class="ring-pot"><circle cx="200" cy="50" r="32"/></g>
+        </svg>
+        <div class="ring-center">
+          <span class="ring-turn">Tour 4 sur 8</span>
+          <strong class="ring-amount">40 000 <abbr title="ouguiya">MRU</abbr></strong>
+          <span class="ring-who">pour Aïcha, le 15 janvier</span>
+        </div>
+        <figcaption id="ring-caption" class="ring-legend">
+          <span><i class="sw sw-done"></i>A déjà reçu</span>
+          <span><i class="sw sw-now"></i>Reçoit ce tour</span>
+          <span><i class="sw sw-next"></i>À venir</span>
+        </figcaption>
+      </figure>
     </section>
 
-    <!-- Section 2 — Fonctionnalités -->
+    <!-- Section 2 — Fonctionnalités, regroupées par moment -->
     <section class="section" id="features" aria-labelledby="features-title">
       <div class="section-inner">
         <div class="section-head">
-          <p class="eyebrow">Fonctionnalités</p>
           <h2 id="features-title">Tout pour gérer votre tontine</h2>
+          <p>De la création du groupe au dernier versement.</p>
         </div>
-        <div class="features-grid">
-          <article class="feature">
-            <span class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
-            <h3>Groupes de tontine</h3>
-            <p>Créez un groupe et définissez son montant, sa fréquence et ses membres.</p>
-          </article>
-          <article class="feature">
-            <span class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6"/><path d="M22 11h-6"/></svg></span>
-            <h3>Membres et invitations</h3>
-            <p>Invitez par code ou par email et gérez la liste des membres.</p>
-          </article>
-          <article class="feature">
-            <span class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/><path d="M6 15h4"/></svg></span>
-            <h3>Suivi des cotisations</h3>
-            <p>Voyez qui a payé, qui est en attente et qui est en retard.</p>
-          </article>
-          <article class="feature">
-            <span class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="m9 15 3-3 3 3"/></svg></span>
-            <h3>Paiements et justificatifs</h3>
-            <p>Déclarez votre paiement et joignez la preuve correspondante.</p>
-          </article>
-          <article class="feature">
-            <span class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>
-            <h3>Vérification</h3>
-            <p>Le responsable du groupe valide ou rejette chaque paiement.</p>
-          </article>
-          <article class="feature">
-            <span class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg></span>
-            <h3>Calendrier des versements</h3>
-            <p>Consultez l'ordre de passage et la date prévue de chaque versement.</p>
-          </article>
-          <article class="feature">
-            <span class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><path d="M21 3v5h-5"/></svg></span>
-            <h3>Suivi des bénéficiaires</h3>
-            <p>Sachez qui reçoit la somme à chaque cycle de la rotation.</p>
-          </article>
-          <article class="feature">
-            <span class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span>
-            <h3>Notifications et rappels</h3>
-            <p>Recevez les rappels d'échéance et les mises à jour du groupe.</p>
-          </article>
-          <article class="feature">
-            <span class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M12 7v4"/><path d="M12 14h.01"/></svg></span>
-            <h3>Réclamations et litiges</h3>
-            <p>Signalez un désaccord et suivez son traitement.</p>
-          </article>
+        <div class="features">
+          <div class="feature-group">
+            <h3>Organiser le groupe</h3>
+            <ul>
+              <li><h4>Groupes de tontine</h4><p>Créez un groupe et définissez son montant, sa fréquence et ses membres.</p></li>
+              <li><h4>Membres et invitations</h4><p>Invitez par code ou par email et gérez la liste des membres.</p></li>
+              <li><h4>Calendrier des versements</h4><p>Consultez l'ordre de passage et la date prévue de chaque versement.</p></li>
+            </ul>
+          </div>
+          <div class="feature-group">
+            <h3>Cotiser</h3>
+            <ul>
+              <li><h4>Suivi des cotisations</h4><p>Voyez qui a payé, qui est en attente et qui est en retard.</p></li>
+              <li><h4>Paiements et justificatifs</h4><p>Déclarez votre paiement et joignez la preuve correspondante.</p></li>
+              <li><h4>Notifications et rappels</h4><p>Recevez les rappels d'échéance et les mises à jour du groupe.</p></li>
+            </ul>
+          </div>
+          <div class="feature-group">
+            <h3>Vérifier et régler</h3>
+            <ul>
+              <li><h4>Vérification</h4><p>Le responsable du groupe valide ou rejette chaque paiement.</p></li>
+              <li><h4>Suivi des bénéficiaires</h4><p>Sachez qui reçoit la somme à chaque cycle de la rotation.</p></li>
+              <li><h4>Réclamations et litiges</h4><p>Signalez un désaccord et suivez son traitement.</p></li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Section 3 — Comment ça marche ? -->
+    <!-- Section 3 — Comment ça marche ? (vraie séquence) -->
     <section class="section section-band" id="how" aria-labelledby="how-title">
       <div class="section-inner">
         <div class="section-head">
-          <p class="eyebrow">Fonctionnement</p>
           <h2 id="how-title">Comment ça marche ?</h2>
         </div>
         <ol class="steps">
-          <li class="step">
-            <span class="step-number">01</span>
-            <h3>Créez votre compte</h3>
-            <p>Inscrivez-vous sur JEM3I en quelques instants.</p>
-          </li>
-          <li class="step">
-            <span class="step-number">02</span>
-            <h3>Créez ou rejoignez un groupe</h3>
-            <p>Lancez votre tontine ou entrez un code d'invitation.</p>
-          </li>
-          <li class="step">
-            <span class="step-number">03</span>
-            <h3>Cotisez et justifiez</h3>
-            <p>Effectuez votre cotisation et transmettez le justificatif.</p>
-          </li>
-          <li class="step">
-            <span class="step-number">04</span>
-            <h3>Suivez le groupe</h3>
-            <p>Consultez les validations et le calendrier des versements.</p>
-          </li>
+          <li class="step"><span class="step-number" aria-hidden="true">1</span><h3>Créez votre compte</h3><p>Inscrivez-vous sur JEM3I en quelques instants.</p></li>
+          <li class="step"><span class="step-number" aria-hidden="true">2</span><h3>Créez ou rejoignez un groupe</h3><p>Lancez votre tontine ou entrez un code d'invitation.</p></li>
+          <li class="step"><span class="step-number" aria-hidden="true">3</span><h3>Cotisez et justifiez</h3><p>Effectuez votre cotisation et transmettez le justificatif.</p></li>
+          <li class="step"><span class="step-number" aria-hidden="true">4</span><h3>Suivez le groupe</h3><p>Consultez les validations et le calendrier des versements.</p></li>
         </ol>
       </div>
     </section>
@@ -138,7 +123,6 @@
     <section class="section" id="faq" aria-labelledby="faq-title">
       <div class="section-inner faq-inner">
         <div class="section-head">
-          <p class="eyebrow">FAQ</p>
           <h2 id="faq-title">Questions fréquentes</h2>
         </div>
         <div class="faq">
@@ -167,16 +151,16 @@
             <p>Oui. Vous pouvez être responsable d'un groupe et membre d'un autre.</p>
           </details>
         </div>
-        <div class="faq-cta">
-          <div>
-            <h3>Prêt à commencer ?</h3>
-            <p>Connectez-vous ou créez votre compte en quelques instants.</p>
-          </div>
-          <a class="btn btn-glow btn-lg" href="frontend/pages/login.html" data-access>
-            <span>Accéder à <span data-app-name>JEM3I</span></span>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
-          </a>
+      </div>
+    </section>
+
+    <section class="cta" aria-labelledby="cta-title">
+      <div class="cta-inner">
+        <div>
+          <h2 id="cta-title">Lancez votre prochaine tontine</h2>
+          <p>Connectez-vous ou créez votre compte en quelques instants.</p>
         </div>
+        <a class="btn btn-accent btn-lg" href="frontend/pages/login.html" data-access>Accéder à <span data-app-name>JEM3I</span></a>
       </div>
     </section>
   </main>

@@ -15,14 +15,17 @@ body.app {
   padding: var(--space-5) var(--space-4);
   z-index: 40;
   transition: transform 0.2s ease;
+  border-right: 1px solid var(--sidebar-border);
 }
 
 .sidebar .brand {
   display: flex;
   align-items: center;
   gap: var(--space-2);
-  font-weight: 800;
+  font-family: var(--font-display);
+  font-weight: 600;
   font-size: var(--fs-lg);
+  letter-spacing: 0.04em;
   color: var(--sidebar-text-strong);
   margin-bottom: var(--space-6);
 }
@@ -49,11 +52,13 @@ body.app {
 }
 
 .sidebar a:hover,
-.sidebar button.nav-link:hover { background: rgba(255, 255, 255, 0.08); color: var(--sidebar-text-strong); }
-.sidebar a.active { background: rgba(255, 255, 255, 0.16); color: var(--sidebar-text-strong); }
+.sidebar button.nav-link:hover { background: var(--sidebar-hover); color: var(--sidebar-text-strong); }
+.sidebar a.active { background: var(--sidebar-active-bg); color: var(--sidebar-active-text); font-weight: 600; }
+.sidebar a.active .nav-icon { color: inherit; }
+.sidebar a:focus-visible, .sidebar button.nav-link:focus-visible { outline-color: var(--primary); }
 .sidebar .nav-icon { width: 20px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
 .sidebar .nav-icon .icon { width: 18px; height: 18px; }
-.sidebar .sidebar-footer { border-top: 1px solid rgba(255, 255, 255, 0.15); padding-top: var(--space-3); }
+.sidebar .sidebar-footer { border-top: 1px solid var(--sidebar-border); padding-top: var(--space-3); }
 
 .main {
   flex: 1;
@@ -76,7 +81,7 @@ body.app {
   z-index: 30;
 }
 
-.topbar .welcome { font-weight: 600; }
+.topbar .welcome { font-weight: 500; }
 .topbar .topbar-actions { display: flex; align-items: center; gap: var(--space-3); position: relative; }
 .menu-toggle { display: none; }
 
@@ -96,7 +101,7 @@ body.app {
   margin-bottom: var(--space-5);
 }
 
-.page-header h1 { font-size: var(--fs-xl); margin: 0; }
+.page-header h1 { font-size: var(--fs-2xl); line-height: 1.1; margin: 0; }
 .page-header p { margin: var(--space-1) 0 0; color: var(--text-muted); }
 .page-header .actions { display: flex; gap: var(--space-2); flex-wrap: wrap; }
 

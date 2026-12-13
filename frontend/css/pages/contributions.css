@@ -9,7 +9,7 @@
 .proof-placeholder { padding: var(--space-6); text-align: center; color: var(--text-muted); font-size: var(--fs-sm); }
 .timeline { list-style: none; margin: 0; padding: 0; }
 .timeline li { position: relative; padding: 0 0 var(--space-4) var(--space-5); font-size: var(--fs-sm); }
-.timeline li::before { content: ""; position: absolute; left: 6px; top: 6px; width: 10px; height: 10px; border-radius: 50%; background: var(--primary); }
+.timeline li::before { content: ""; position: absolute; left: 5px; top: 5px; width: 12px; height: 12px; border-radius: 50%; background: var(--surface); border: 3px solid var(--primary); }
 .timeline li::after { content: ""; position: absolute; left: 10px; top: 18px; bottom: 0; width: 2px; background: var(--border); }
 .timeline li:last-child::after { display: none; }
 .drop-zone { border: 2px dashed var(--border); border-radius: var(--radius); padding: var(--space-5); text-align: center; color: var(--text-muted); cursor: pointer; }

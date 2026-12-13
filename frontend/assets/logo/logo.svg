@@ -1,11 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="JEM3I">
   <title>JEM3I</title>
-  <rect width="120" height="120" rx="26" fill="#800020"/>
-  <g transform="translate(10 10) scale(0.8333)"><path d="M79.72 22.92 A42 42 0 1 1 36.51 25.18" fill="none" stroke="#FFF9F2" stroke-width="6" stroke-linecap="round"/>
-  <path d="M45.63 19.03 L31.21 19.11 L40.16 32.37 Z" fill="#FFF9F2" stroke="#FFF9F2" stroke-width="2.5" stroke-linejoin="round"/>
-  <circle cx="99.94" cy="47.02" r="9" fill="#FFF9F2"/>
-  <circle cx="84.69" cy="93.98" r="9" fill="#FFF9F2"/>
-  <circle cx="35.31" cy="93.98" r="9" fill="#FFF9F2"/>
-  <circle cx="20.06" cy="47.02" r="9" fill="#FFF9F2"/>
-  <circle cx="60.00" cy="18.00" r="13" fill="#FFF9F2"/></g>
+  <rect width="120" height="120" rx="28" fill="#18403C"/>
+  <circle cx="60" cy="60" r="34" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-opacity=".3"/>
+  <path d="M60 26 A34 34 0 0 1 94 60" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="60" cy="26" r="9" fill="#FFFFFF"/>
+  <circle cx="26" cy="60" r="9" fill="#FFFFFF"/>
+  <circle cx="60" cy="94" r="9" fill="#FFFFFF"/>
+  <circle cx="94" cy="60" r="12" fill="#60FFF1"/>
 </svg>

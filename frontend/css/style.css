@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300..700&family=Reem+Kufi:wght@400..700&display=swap");
 @import url("variables.css");
 @import url("layout.css");
 @import url("components.css");
@@ -10,20 +11,30 @@ html, body { margin: 0; padding: 0; }
 
 body {
   font-family: var(--font);
+  font-weight: 400;
   background: var(--bg);
   color: var(--text);
-  line-height: 1.5;
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
+  font-variant-numeric: tabular-nums;
 }
 
 a { color: var(--primary); text-decoration: none; }
-a:hover { text-decoration: underline; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
-h1, h2, h3, h4 { line-height: 1.25; color: var(--text); }
+h1, h2, h3, h4 { line-height: 1.2; color: var(--text); font-weight: 600; }
+h1, h2 { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.005em; }
 
 img { max-width: 100%; display: block; }
+
+/* Les contrôles n'héritent pas de la police par défaut */
+button, input, select, textarea { font-family: inherit; }
 
 :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
 
 /* Cases à cocher, boutons radio, curseurs : couleur de la palette */
 :root { accent-color: var(--primary); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
