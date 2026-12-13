@@ -15,7 +15,12 @@
   <div class="main">
     <header id="navbar" class="topbar"></header>
     <main class="content" id="page">
-      <div class="loading"><span class="spinner"></span> Chargement…</div>
+      <div aria-busy="true" aria-label="Chargement…">
+        <span class="skeleton skeleton-title"></span>
+        <span class="skeleton skeleton-line" style="width:28%"></span>
+        <div class="grid grid-4 mt-5"><span class="skeleton skeleton-card"></span><span class="skeleton skeleton-card"></span><span class="skeleton skeleton-card"></span><span class="skeleton skeleton-card"></span></div>
+        <div class="grid grid-2 mt-4"><span class="skeleton skeleton-block"></span><span class="skeleton skeleton-block"></span></div>
+      </div>
     </main>
   </div>
   <script type="module" src="../js/pages/contribution-details.js"></script>

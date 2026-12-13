@@ -126,11 +126,18 @@ body.app {
 }
 
 @media (max-width: 768px) {
-  .sidebar { transform: translateX(-100%); }
+  /* Au-dessus de la barre de navigation du bas (z-index 45) : le bouton
+     « Déconnexion » en pied de menu reste visible et cliquable */
+  .sidebar { transform: translateX(-100%); z-index: 46; }
   body.sidebar-open .sidebar { transform: translateX(0); box-shadow: var(--shadow); }
   .main { margin-left: 0; }
   .menu-toggle { display: inline-flex; }
   .content { padding: var(--space-4); }
   .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
   .topbar .welcome { font-size: var(--fs-sm); }
+}
+
+/* Mobile : notifications et profil passent dans la barre du bas */
+@media (max-width: 768px) {
+  .topbar [data-action="notifications"], .topbar .avatar { display: none; }
 }

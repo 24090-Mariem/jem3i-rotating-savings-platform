@@ -23,6 +23,18 @@ export async function initAppShell({ active } = {}) {
   initNotifications(user.id);
   showFlash();
 
+  // Menus « ⋯ » : fermeture au clic extérieur et avec Échap
+  // Un choix dans le menu le referme aussi (sinon il restait ouvert derrière une fenêtre)
+  document.addEventListener('click', (e) => {
+    document.querySelectorAll('details.menu[open]').forEach((m) => {
+      if (!m.contains(e.target) || e.target.closest('.menu-list a, .menu-list button')) m.open = false;
+    });
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    document.querySelectorAll('details.menu[open]').forEach((m) => { m.open = false; m.querySelector('summary')?.focus(); });
+  });
+
   // Déconnexion depuis un autre onglet
   onAuthChange((event) => {
     if (event === 'SIGNED_OUT') window.location.replace('login.html');

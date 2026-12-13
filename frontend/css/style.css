@@ -27,6 +27,10 @@ h1, h2 { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.
 
 img { max-width: 100%; display: block; }
 
+/* L'attribut hidden l'emporte toujours sur un display défini par une classe
+   (ex. : .form { display: flex } annulait hidden sur le formulaire de signalement) */
+[hidden] { display: none !important; }
+
 /* Les contrôles n'héritent pas de la police par défaut */
 button, input, select, textarea { font-family: inherit; }
 

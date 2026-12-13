@@ -3,9 +3,12 @@ import { $, $$, escapeHtml, getParam, errorMessage, emptyBlock } from '../utils/
 import { formatMoney, formatDate } from '../utils/formatters.js';
 import { requireGroupAccess, accessDeniedHtml } from '../utils/guards.js';
 import { getGroup } from '../services/group.service.js';
-import { getGroupContributions, getMyContributions, runAutomations } from '../services/contribution.service.js';
+import {
+  getGroupContributions, getMyContributions, runAutomations, canReviewContribution,
+} from '../services/contribution.service.js';
 import { statusBadge } from '../components/status-badge.js';
 import { icon } from '../utils/icons.js';
+import { groupHeader, loadGroupCounts } from '../components/group-header.js';
 
 const FILTERS = {
   all: { label: 'Toutes', test: () => true },
@@ -33,7 +36,13 @@ async function loadGroup() {
   if (!access.allowed) { page.innerHTML = accessDeniedHtml(access.reason); return; }
 
   try {
-    const [group, rows] = await Promise.all([getGroup(groupId), getGroupContributions(groupId)]);
+    // Les compteurs des onglets partent en même temps que le chargement principal
+    const rowsPromise = getGroupContributions(groupId);
+    const [group, rows, counts] = await Promise.all([
+      getGroup(groupId),
+      rowsPromise,
+      loadGroupCounts(groupId, { isAdmin: access.isAdmin, viewerId: ctx.user.id, have: { contributions: rowsPromise } }),
+    ]);
     const cycles = [...new Set(rows.map((r) => r.cycle_number))].sort((a, b) => a - b);
     // Cycle par défaut : celui dont l'échéance est la plus proche (sinon le dernier)
     const today = new Date().toISOString().slice(0, 10);
@@ -41,7 +50,7 @@ async function loadGroup() {
       ?? cycles[cycles.length - 1];
     // Filtre "à vérifier" : afficher tous les cycles
     const defaultCycle = state.filter === 'all' && !state.mineOnly ? String(current ?? 'all') : 'all';
-    state = { ...state, group, rows, cycles, cycle: defaultCycle, isAdmin: access.isAdmin };
+    state = { ...state, group, rows, cycles, cycle: defaultCycle, isAdmin: access.isAdmin, counts };
     renderGroup();
   } catch (err) {
     page.innerHTML = `<div class="alert alert-danger">${escapeHtml(errorMessage(err))}</div>`;
@@ -49,7 +58,7 @@ async function loadGroup() {
 }
 
 function renderGroup() {
-  const { group, rows, cycles, cycle, filter, isAdmin, mineOnly } = state;
+  const { group, rows, cycles, cycle, filter, isAdmin, mineOnly, counts } = state;
   const scoped = rows.filter((r) => (cycle === 'all' || String(r.cycle_number) === cycle)
     && (!mineOnly || r.user_id === ctx.user.id)
     && r.member_status === 'active');
@@ -59,10 +68,10 @@ function renderGroup() {
   const pct = expected ? Math.round((confirmed / expected) * 100) : 0;
 
   $('#page').innerHTML = `
-    <div class="page-header">
+    ${groupHeader({ groupId, group, active: 'contributions', section: 'Contributions', counts })}
+    <div class="sub-head">
       <div>
-        <a href="group-details.html?id=${groupId}" class="small">${icon('arrow-left')} ${escapeHtml(group.name)}</a>
-        <h1>Contributions</h1>
+        <h2>Contributions</h2>
         <p>${isAdmin ? 'Suivez et vérifiez les paiements de votre groupe.' : 'Statut des paiements du groupe (transparence).'}</p>
       </div>
     </div>
@@ -72,12 +81,12 @@ function renderGroup() {
         <div><strong>${formatMoney(confirmed, group.currency)}</strong> confirmés sur ${formatMoney(expected, group.currency)} attendus</div>
         <strong>${pct} %</strong>
       </div>
-      <div class="progress mt-4"><span style="width:${pct}%"></span></div>
+      <div class="progress mt-4" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-label="Part collectée"><span style="width:${pct}%"></span></div>
     </div>
 
     <div class="contrib-toolbar">
-      <div class="chips" id="filters">
-        ${Object.entries(FILTERS).map(([key, f]) => `<button class="chip ${key === filter ? 'active' : ''}" data-filter="${key}">${f.label} (${scoped.filter(f.test).length})</button>`).join('')}
+      <div class="chips" id="filters" role="group" aria-label="Filtrer par statut">
+        ${Object.entries(FILTERS).map(([key, f]) => `<button type="button" class="chip ${key === filter ? 'active' : ''}" aria-pressed="${key === filter}" data-filter="${key}">${f.label} (${scoped.filter(f.test).length})</button>`).join('')}
       </div>
       <div class="row">
         <label class="checkbox"><input type="checkbox" id="mine-only" ${mineOnly ? 'checked' : ''}> Mes contributions</label>
@@ -89,18 +98,18 @@ function renderGroup() {
     </div>
 
     ${visible.length ? `
-      <div class="table-wrap">
+      <div class="table-wrap cards-on-mobile">
         <table class="table">
           <thead><tr><th>Membre</th><th>Cycle</th><th class="num">Montant attendu</th><th>Statut</th><th>Échéance</th><th>Action</th></tr></thead>
           <tbody>
             ${visible.map((c) => `
               <tr>
-                <td>${escapeHtml(c.member_name)}${c.user_id === ctx.user.id ? ' <span class="muted">(vous)</span>' : ''}</td>
-                <td>${c.cycle_number}</td>
-                <td class="num">${formatMoney(c.expected_amount, c.currency)}</td>
-                <td>${statusBadge(c.effective_status)}</td>
-                <td>${formatDate(c.due_date)}</td>
-                <td>${actionButton(c, isAdmin)}</td>
+                <td class="cell-main">${escapeHtml(c.member_name)}${c.user_id === ctx.user.id ? ' <span class="muted">(vous)</span>' : ''}</td>
+                <td data-label="Cycle">${c.cycle_number}</td>
+                <td class="num" data-label="Montant">${formatMoney(c.expected_amount, c.currency)}</td>
+                <td class="cell-status">${statusBadge(c.effective_status)}</td>
+                <td data-label="Échéance">${formatDate(c.due_date)}</td>
+                <td class="cell-action">${actionButton(c, isAdmin)}</td>
               </tr>`).join('')}
           </tbody>
         </table>
@@ -118,14 +127,12 @@ function renderGroup() {
 
 function actionButton(c, isAdmin) {
   const href = `contribution-details.html?id=${c.id}`;
-  if (isAdmin && c.status === 'submitted' && c.user_id !== ctx.user.id) {
+  // On ne vérifie pas son propre justificatif (bouton « Voir » à la place)
+  if (isAdmin && canReviewContribution(c, ctx.user.id)) {
     return `<a class="btn btn-primary btn-sm" href="${href}">Vérifier</a>`;
   }
   if (c.user_id === ctx.user.id && ['unpaid', 'rejected', 'late'].includes(c.status)) {
-    return `<a class="btn btn-accent btn-sm" href="${href}">Payer</a>`;
-  }
-  if (isAdmin && c.status === 'submitted') {
-    return `<a class="btn btn-primary btn-sm" href="${href}">Vérifier</a>`;
+    return `<a class="btn btn-primary btn-sm" href="${href}">${icon('credit-card')} Payer</a>`;
   }
   return `<a class="btn btn-outline btn-sm" href="${href}">Voir</a>`;
 }
@@ -162,24 +169,24 @@ function renderMine() {
     </section>
 
     <div class="contrib-toolbar">
-      <div class="chips" id="filters">
-        ${Object.entries(FILTERS).map(([key, f]) => `<button class="chip ${key === filter ? 'active' : ''}" data-filter="${key}">${f.label} (${rows.filter(f.test).length})</button>`).join('')}
+      <div class="chips" id="filters" role="group" aria-label="Filtrer par statut">
+        ${Object.entries(FILTERS).map(([key, f]) => `<button type="button" class="chip ${key === filter ? 'active' : ''}" aria-pressed="${key === filter}" data-filter="${key}">${f.label} (${rows.filter(f.test).length})</button>`).join('')}
       </div>
     </div>
 
     ${visible.length ? `
-      <div class="table-wrap">
+      <div class="table-wrap cards-on-mobile">
         <table class="table">
           <thead><tr><th>Groupe</th><th>Cycle</th><th class="num">Montant</th><th>Statut</th><th>Échéance</th><th>Action</th></tr></thead>
           <tbody>
             ${visible.map((c) => `
               <tr>
-                <td><a href="group-details.html?id=${c.group_id}">${escapeHtml(c.group_name)}</a></td>
-                <td>${c.cycle_number}</td>
-                <td class="num">${formatMoney(c.expected_amount, c.currency)}</td>
-                <td>${statusBadge(c.effective_status)}</td>
-                <td>${formatDate(c.due_date)}</td>
-                <td>${actionButton(c, false)}</td>
+                <td class="cell-main"><a href="group-details.html?id=${c.group_id}">${escapeHtml(c.group_name)}</a></td>
+                <td data-label="Cycle">${c.cycle_number}</td>
+                <td class="num" data-label="Montant">${formatMoney(c.expected_amount, c.currency)}</td>
+                <td class="cell-status">${statusBadge(c.effective_status)}</td>
+                <td data-label="Échéance">${formatDate(c.due_date)}</td>
+                <td class="cell-action">${actionButton(c, false)}</td>
               </tr>`).join('')}
           </tbody>
         </table>

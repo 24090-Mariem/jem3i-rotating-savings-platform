@@ -2,17 +2,20 @@
    Identité JEM3I : répartition 40 / 30 / 20 / 10
    - 40 % blanc   #FFFFFF : fonds et surfaces
    - 30 % noir    #000000 : texte, navigation, haut de page, barre latérale, pied de page
-   - 20 % turquoise #60FFF1 : boutons principaux, bande d'étapes, bénéficiaire du tour
+   - 20 % turquoise : deux nuances, et deux seulement
+       --turquoise-light #60FFF1 : aplats (boutons principaux, élément actif, bénéficiaire)
+       --turquoise       #35D1C4 : accents sur fond noir (landing, chiffres clés), bordures
    - 10 % vert profond #18403C : liens, titres de groupes, éléments déjà validés
-   Le turquoise est très clair : il sert de FOND (texte noir dessus),
-   jamais de couleur de texte sur blanc. Sur noir, il peut servir de texte.
+   Le turquoise sert de FOND (texte noir dessus), jamais de couleur de texte
+   sur blanc. Sur noir, il peut servir de texte.
    Typographie : Reem Kufi (titres, marque) + Readex Pro (texte, chiffres).
    ===================================================================== */
 :root {
   /* Les 4 couleurs de la charte */
   --white: #FFFFFF;
   --black: #000000;
-  --turquoise: #35d1c4;
+  --turquoise: #35D1C4;
+  --turquoise-light: #60FFF1;
   --teal: #18403C;
 
   /* Couleurs principales */
@@ -21,7 +24,9 @@
   --primary-light: #CDEDE9;       /* fond pâle (badges, avatars, focus) */
   --primary-soft: #EBF7F5;
 
-  --accent: #60FFF1;              /* boutons principaux, bénéficiaire du tour */
+  --accent: var(--turquoise-light); /* boutons principaux, bénéficiaire du tour */
+  --accent-hover: #8CFFF5;
+  --accent-border: #2BBFB2;       /* détache le bouton turquoise du fond blanc */
   --accent-light: #DFFFFC;
 
   /* États */
@@ -74,13 +79,13 @@
   --sidebar-width: 248px;
   --topbar-height: 64px;
 
-  /* Charte JEM3I (noms conservés pour les composants existants) */
-  --brand-ink: #18403C;
-  --brand-ink-2: #000000;
-  --brand-turquoise: #60FFF1;
-  --brand-sky: #DFFFFC;
-  --brand-orange: #18403C;
-  --brand-orange-light: #DFFFFC;
+  /* Icônes décoratives et texte atténué sur fond noir */
+  --icon-color: #18403C;
+  --on-dark-muted: #BFCBC9;
+
+  /* Taille minimale d'une cible tactile */
+  --tap: 44px;
+  --bottom-nav-height: 64px;
 
   /* Rôles de couleur */
   --on-primary: #FFFFFF;
@@ -121,7 +126,9 @@
   --primary-light: #18403C;
   --primary-soft: #0E2624;
 
-  --accent: #60FFF1;
+  --accent: var(--turquoise-light);
+  --accent-hover: #A8FFF8;
+  --accent-border: var(--turquoise-light);
   --accent-light: #18403C;
 
   /* États */
@@ -147,13 +154,8 @@
   --shadow-sm: 0 1px 0 rgba(0, 0, 0, 0.4);
   --shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.8);
 
-  /* Charte JEM3I */
-  --brand-ink: #60FFF1;
-  --brand-ink-2: #FFFFFF;
-  --brand-turquoise: #60FFF1;
-  --brand-sky: #18403C;
-  --brand-orange: #60FFF1;
-  --brand-orange-light: #18403C;
+  /* Icônes décoratives */
+  --icon-color: #60FFF1;
 
   /* Rôles de couleur */
   --on-primary: #000000;

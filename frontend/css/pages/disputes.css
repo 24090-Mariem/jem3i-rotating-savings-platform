@@ -8,3 +8,4 @@
 .dispute-card p { margin: var(--space-2) 0; font-size: var(--fs-sm); }
 .dispute-resolution { background: var(--neutral-bg); border-radius: var(--radius-sm); padding: var(--space-2) var(--space-3); font-size: var(--fs-sm); }
 @media (max-width: 900px) { .disputes-layout { grid-template-columns: 1fr; } }
+.disputes-layout.form-closed { grid-template-columns: 1fr; }

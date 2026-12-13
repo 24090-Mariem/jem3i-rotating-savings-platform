@@ -8,10 +8,17 @@ const VARIANTS = {
   pending: 'warning', late: 'danger', rejected: 'danger', removed: 'danger', AT_RISK: 'danger',
 };
 
+// Une icône par famille de statut : l'information ne repose pas que sur la couleur
+const VARIANT_ICONS = {
+  success: 'check', info: 'clock', warning: 'clock', danger: 'x', primary: 'circle-check', neutral: '',
+};
+const STATUS_ICONS = { late: 'triangle-alert', unpaid: '', upcoming: '' };
+
 export function statusBadge(status) {
   const variant = VARIANTS[status] || 'neutral';
   const cls = variant === 'neutral' ? '' : `badge-${variant}`;
-  return `<span class="badge ${cls}">${label(STATUS_LABELS, status)}</span>`;
+  const name = status in STATUS_ICONS ? STATUS_ICONS[status] : VARIANT_ICONS[variant];
+  return `<span class="badge ${cls}">${name ? icon(name) : ''}${label(STATUS_LABELS, status)}</span>`;
 }
 
 export function roleBadge(role) {
